@@ -1,0 +1,13 @@
+{
+  "name": "aaa-gamedev-skills",
+  "version": "1.0.0",
+  "description": "Agent skills for AAA game development in Unreal Engine 5.9: rendering, world building, characters, gameplay, audio, UI, memory, profiling, cooking and shipping.",
+  "author": {
+    "name": "multipliedtwice",
+    "url": "https://github.com/multipliedtwice"
+  },
+  "homepage": "https://github.com/multipliedtwice/unreal-engine-skills",
+  "repository": "https://github.com/multipliedtwice/unreal-engine-skills",
+  "license": "MIT",
+  "keywords": ["unreal-engine","ue5","unreal-engine-5-9","gamedev","aaa","agent-skills","nanite","lumen","world-partition","gameplay-ability-system"]
+}
