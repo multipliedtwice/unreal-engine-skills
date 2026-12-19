@@ -465,3 +465,36 @@ Rejected:
 - Low, part: keep the "new UFUNCTION needs restart; Epic's plugin says no restart" note and the setup note on the plugin's stale defaults. Epic's plugin is in the official Claude Code marketplace. An agent can load it next to ours, so the conflict must be settled where the agent reads it. Both notes are backed by the 5.9 MCP doc and the settings API page.
 
 YAML check and `claude plugin validate .` pass (same two existing warnings).
+
+## JetBrains Rider skills batch (v1.4.1)
+
+Source of leads: github.com/JetBrains/rider-skills (JetBrains, Apache-2.0), skills `ue-code-authoring`, `ue-live-debugging` and `ue-test-authoring`. Third-party, not an Epic source. Only facts were taken as leads. Every kept fact was re-verified against Epic sources for 5.9 and written fresh in our own words. No text was copied.
+
+UE-only filter: only Unreal Engine facts were mined. Nothing about Rider, JetBrains tools, IDE features, Rider MCP or generic C++/debugging advice was quizzed or added, even where true.
+
+Method (as v1.3.0):
+- Mined 40 claims across 3 topics (automation testing 18, C++ runtime 10, debugging and crashes 12). Each became one closed-book question.
+- Claude Opus 5.5 and GPT-6.3 Astra answered blind, with our skills hidden. Graded correct, partial or wrong against the key (strict).
+- Opus: 36 correct, 3 partial, 1 wrong. Astra: 34 correct, 3 partial, 3 wrong.
+- Candidates were checked with bsk against dev.epicgames.com (docs, API reference) and the local 5.9.0 install. Engine source alone was not enough to add a line.
+
+Counts:
+- Tested: 40. Both correct, dropped as trivia: 34 (all 10 C++ runtime claims). Candidates: 6.
+- Verified against Epic sources: 2. Added: 1 content line (`extract_lines.py`: 1312 before, 1313 after), in `shipping-platform-validation`.
+  - CQTest: a latent step cannot queue more latent steps (CQTest doc; `FTestCommandBuilder` destructor `checkf` in 5.9 source). Astra said it can.
+- Dropped: 4.
+  - Key wrong (2): `Accessed None` logs as `LogScript` Warning, not Error (5.9 `ScriptCore.cpp`; both models said Warning). Windows crash folders hold the minidump, log and `CrashContext.runtime-xml`; `Diagnostics.txt` is written only by the Unix crash path in 5.9 source. The Epic crash reporting page names no files either way.
+  - Key unclear (1): "a bare simple automation test's `GetWorld()` is null". `FAutomationTestBase` has no `GetWorld()` in 5.9; Astra's "no built-in GetWorld" is closer. Opus was correct; low value.
+  - No Epic page (1): packaged macOS log path `~/Library/Logs/<Project>/`. Only engine source and old forum threads.
+
+Conflicts with our skills (2) and resolutions:
+1. CQTest `ASSERT_THAT` inside `.Do()`. Rider says only the lambda returns and later commands still run. Wrong for 5.9: the CQTest doc says no further latent actions run after an assertion fails, but `AFTER_EACH` still runs. In 5.9 source, `FExecute` skips on `HasAnyErrors()` unless it is a teardown command. Ours was right. Both blind models agreed with Epic, so no line added (a refinement line was drafted and cut in Astra v1.4.1 review: fails the aha test).
+2. GAS ability cost. Rider advises applying cost as a direct attribute modification instead of a cost GE. That is a workaround for bare test setups, not engine behaviour. The `UGameplayAbility` API (`GetCostGameplayEffect`: "the gameplay effect used to apply cost", `ApplyCost`, `CommitAbilityCost`) and the Gameplay Ability doc back ours. No change.
+
+Credit: leads from JetBrains rider-skills (JetBrains, Apache-2.0). Facts re-verified against Epic sources and written fresh.
+
+Version 1.4.1. Skill count unchanged (33). REFERENCES.md regenerated (no change: the CQTest doc was already cited).
+
+## Astra v1.4.1 review
+
+- 0 high, 1 med. Accepted: the drafted `ASSERT_THAT` builder-lambda line was cut; both blind models already knew it.

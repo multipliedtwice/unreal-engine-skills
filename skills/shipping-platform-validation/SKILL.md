@@ -21,6 +21,7 @@ Cook, DDC, chunks and deterministic patches: cooking-packaging-zen. PSO caches: 
 ## Automation tests
 - Frameworks: Automation Spec (BDD), CQTest (async, fixtures), Functional Testing (level tests in BP).
 - CQTest asserts return `[[nodiscard]] bool` and keep running. Stop the test with `ASSERT_THAT(IsTrue(x))`.
+- A CQTest latent step cannot queue more latent steps. Queue the whole chain up front as self-contained steps.
 
 ## Gauntlet
 - Utilities parse logs, crashes and Saved data from devices.
