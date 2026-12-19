@@ -110,6 +110,8 @@ All sources cited by the skills, grouped by skill. Official Epic documentation f
 ## editor-automation-mcp-python
 
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ModelContextProtocol/UModelContextProtocolSettings
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/LiveCodingToolset/ULiveCodingToolset
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/run-external-ai-agents-in-the-unreal-assistant-panel-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/using-python-with-ai-agents-in-unreal-engine
@@ -119,12 +121,12 @@ All sources cited by the skills, grouped by skill. Official Epic documentation f
 - https://forums.unrealengine.com/t/current-available-quick-fix-solutions/2829
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ToolsetRegistry/FToolset/SetNameFilters
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ToolsetRegistry/UToolsetRegistrySettings
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/ToolsetRegistry?application_version=5.9
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ShellToolset/UShellToolset
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/AnimBlueprintToolset/UAnimBlueprintDslToolset
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/InputToolset?application_version=5.9
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/WidgetFinderSubsystem?application_version=5.9
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/SlateInspectorToolset?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/AutomationTestToolset/UAutomationTestToolset/DiscoverTests
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/AutomationTestToolset/UAutomationTestToolset/ListTests
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/LevelEditorUnsavedChangesPolicy?application_version=5.9
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/LevelEditorSubsystem?application_version=5.9
@@ -145,6 +147,10 @@ All sources cited by the skills, grouped by skill. Official Epic documentation f
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Developer/AutomationController/UAutomationControllerSettings
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/types-of-low-level-tests-in-unreal-engine?application_version=5.9
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/build-and-run-low-level-tests-in-unreal-engine?application_version=5.9
+- https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/main/README.md
+- https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/main/skills/unreal-mcp/references/setup.md
+- https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/main/skills/unreal-mcp/SKILL.md
+- https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/main/hooks/hooks.json
 
 ## gameplay-abilities
 
@@ -251,6 +257,18 @@ All sources cited by the skills, grouped by skill. Official Epic documentation f
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-fog-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/local-fog-volumes-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine
+
+## mcp-toolset-authoring
+
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/using-python-with-ai-agents-in-unreal-engine
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/ToolsetRegistry?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/AsyncFunctionResult/UAsyncFunctionResult
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ToolsetRegistry/UAgentSkillToolset
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UKismetSystemLibrary/RaiseScriptError
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes
+- https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/main/skills/create-toolset/SKILL.md
+- https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/main/skills/unreal-skill/SKILL.md
 
 ## megalights-shadows
 

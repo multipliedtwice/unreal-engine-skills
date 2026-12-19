@@ -18,7 +18,8 @@ Start with `ue-release-overview`: it maps 5.9 feature maturity, toolchains, upgr
 ## Skills
 
 - `ue-release-overview`: 5.9 status, maturity map, SDKs, upgrade breakers, C++ API renames, routing.
-- `editor-automation-mcp-python`: Unreal MCP, Unreal Assistant external agents, editor Python.
+- `editor-automation-mcp-python`: Unreal MCP setup and defaults, tool search, Unreal Assistant external agents, Epic's Claude Code plugin, editor Python.
+- `mcp-toolset-authoring`: Python and C++ toolsets, error and async reporting, hot reload, runtime manifest, toolset tests, engine agent skills.
 - `nanite-geometry`: Nanite setup, WPO, tessellation, streaming, Nanite ray tracing.
 - `lumen-lighting`: Lumen budgets, Lumen Lite, HWRT/SWRT, content rules, exposure, fog and cloud budgets.
 - `megalights-shadows`: MegaLights, Virtual Shadow Maps, legacy RT shadow deprecation.

@@ -1,6 +1,6 @@
 {
   "name": "aaa-gamedev-skills",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Unreal Engine 5.9 skills that fix what AI agents get wrong: retired defaults, deprecated cvars and APIs, production traps. Only facts Claude Opus 5.5 and GPT-6.3 Astra missed in a blind test, each verified against Epic docs. Terse skills, loaded on demand.",
   "author": {
     "name": "multipliedtwice",

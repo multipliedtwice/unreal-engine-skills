@@ -83,7 +83,7 @@ description: "Entry point for Unreal Engine 5.9 work - release status, feature m
 - World: world-partition-streaming, pcg-procedural, landscape-terrain, vegetation-foliage.
 - Characters: animation-systems, metahuman-characters, chaos-cloth-physics, garment-authoring, sequencer-cinematics.
 - Gameplay: gameplay-framework-networking, statetree-mover, gameplay-abilities, ai-navigation, ui-input-accessibility, audio-systems, niagara-vfx.
-- Pipeline: cooking-packaging-zen, source-control-team-workflow, performance-profiling, memory-asset-streaming, shipping-platform-validation, editor-automation-mcp-python, content-import-data-driven.
+- Pipeline: cooking-packaging-zen, source-control-team-workflow, performance-profiling, memory-asset-streaming, shipping-platform-validation, editor-automation-mcp-python, mcp-toolset-authoring, content-import-data-driven.
 - Platforms: web-wasm-platform.
 
 ## References

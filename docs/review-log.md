@@ -411,3 +411,57 @@ YAML check and `claude plugin validate .` pass.
 ## Astra v1.3.0 round 4
 
 - 0 high, 1 med, 0 low. Accepted: per-request `bUseJustInTimeAsyncLoader` also needs `s.StreamableEnableJITAsyncLoading=1` (default 0); `s.StreamableEnableJITAsyncLoadingGlobally=1` is the alternative (5.9 `StreamableManager.cpp`, `FStreamableManager::RequestAsyncLoadInternal`). Line fixed.
+
+## Epic plugin batch (v1.4.0)
+
+Source of leads: github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin (Epic Games, MIT, last commit 2026-10-23). It counts as an official Epic source and is cited by file URL. It may predate 5.9.0, so every used fact was checked against the 5.9 docs (bsk, dev.epicgames.com) and the local 5.9.0 install (plugin source, `.uplugin` files, `Config/*.ini`). Facts were written fresh in our own words. No text was copied.
+
+Method (as v1.3.0):
+- Mined 66 claims from the plugin across 4 topics (MCP setup and ops, MCP agent usage, toolset authoring, agent skills and the plugin itself). Each became one closed-book question.
+- Claude Opus 5.5 and GPT-6.3 Astra answered blind, with our skills hidden. Graded correct, partial or wrong against the key (strict).
+- Candidates: claims where at least one model was partial or wrong.
+- Opus: 17 correct, 38 partial, 11 wrong. Astra: 15 correct, 36 partial, 15 wrong.
+
+Counts:
+- Tested: 66. Both correct, dropped as trivia: 11. Candidates: 55.
+- Used: 37 (new facts, or a stale-source note on a conflict).
+- Not added: 18. Proxy details (5): the 5.9.0 launcher build ships no proxy binary. Plugin hook internals (4): trivia. Key stale for 5.9 (2): `ObjectTools` is `EditorToolset.ObjectToolset` (both models gave the 5.9 name); `GetDockedContext` is empty when the assistant is closed or detached, not only when undocked from an asset editor (5.9 `AIAssistantToolset.h`). Low value or already covered (7): zero tools without All Toolsets, `bEnableToolSearch=false` consumer, port-conflict fix, headless test command, `_` helper names, built-in JSON converters, spec test prefix.
+- Content lines (`extract_lines.py`): 1285 before, 1317 after. `editor-automation-mcp-python` 66 before; after the split 67 plus 31 in `mcp-toolset-authoring`.
+
+Conflicts with our skill (8) and resolutions:
+1. All Toolsets default. Ours right for 5.9.0: `AllToolsets.uplugin` has `EnabledByDefault: true` (since Preview 1 QFE). The Epic plugin's "off" is pre-5.9.0 state. The 5.9 doc's setup steps still say to tick it (harmless). Added: editor-only aggregator; subset = single toolset plugins.
+2. Server auto-start. Ours right in the editor: `BaseEditorPerProjectUserSettings.ini` sets `bAutoStartServer=True`, and the 5.9 doc says auto-start is on. The Epic plugin matches the C++ default (false). Added the per-user ini section and keys. The plugin's section `/Script/ModelContextProtocolEngine...` is the pre-5.9 name (redirected in `ConfigRedirects.ini`).
+3. Tool-search meta-tools. Ours right: four (`list_toolsets`, `describe_toolsets`, `describe_tools`, `call_tool`) per the 5.9 doc and the `bEnableToolSearch` tooltip. The plugin's three-tool list is stale.
+4. C++ toolset UCLASS. Both valid: the 5.9 doc uses `(BlueprintType, Hidden)`, the plugin example `(BlueprintType, MinimalAPI)`; 5.9 engine toolsets use both. One line added (cut in Astra v1.4.0 round 1).
+5. Restart after C++ change. Ours right for new UFUNCTIONs (the 5.9 doc says so twice); the plugin is right for function bodies via Live Coding. Clarified in one line.
+6. Python reload. Complementary. In-editor: reload the module, then `RefreshTools` (doc). From a shell: Python Remote Execution plus `reload_remote.py <package>` (plugin; script present in 5.9.0). Both added. (First draft also named the `toolset_registry.reload_module` helper; it is in 5.9.0 source only, cut in Astra v1.4.0 round 1.)
+7. Batching tool calls in Python. Ours right for 5.9.0: no `ProgrammaticToolset` in the install; `execute_python` with `await call_tool(...)` is the documented path. Note added (cut in Astra v1.4.0 round 1: absence is source-only).
+8. ModelContextProtocol default. Ours right: `ModelContextProtocol.uplugin` `EnabledByDefault: true`, and the doc says so. The plugin's "add it to the .uproject" step is harmless. No change.
+
+Other stale plugin facts found in 5.9.0: async C++ tools return a `UAsyncFunctionResult` subclass (the plugin names `UToolCallAsyncResult`); C++ errors use `UE::ToolsetRegistry::RaiseScriptError` (it wraps the `UKismetSystemLibrary` call the plugin shows). Written with the 5.9 names.
+
+Split: `editor-automation-mcp-python` would pass 150 lines. Toolset and agent-skill authoring moved to new `mcp-toolset-authoring`. Routing added in `ue-release-overview` and the README skill list.
+
+Credit: leads and several facts from Epic's Claude Code plugin (Epic Games, MIT). Facts re-verified for 5.9.0 and written fresh.
+
+Version 1.4.0. Skill count 33. REFERENCES.md regenerated. YAML check and `claude plugin validate .` pass (existing warnings: no plugin icon; root CLAUDE.md not loaded as plugin context).
+
+## Astra v1.4.0 round 1
+
+Input: Astra review of v1.4.0 (2 high, 6 med, 3 low, `VERDICT: CHANGES NEEDED`). Each finding was checked with bsk against 5.9 docs and against the local 5.9.0 install.
+
+Accepted:
+- High, `editor-automation-mcp-python` security: "localhost only" overstated. Loopback is the default via `[HTTPServer.Listeners] DefaultBindAddress` (`127.0.0.1`); `any` exposes MCP to the network (MCP doc, Limitations). Rewritten.
+- High, `mcp-toolset-authoring` and security: tools registered with `IModelContextProtocolModule::AddTool()` also run in cooked builds and list in full (MCP doc, Register Tools Directly). Runtime lines and the Shipping audit now cover them.
+- Med, instance check: `os.getpid()` against `processId` proves nothing if the session reached the wrong editor. Now: compare the metadata with an independently known project folder or PID. Rewritten in our own words.
+- Med, reload: the docs give only "reload the module, then `RefreshTools`". The `toolset_registry.reload_module` helper is in 5.9.0 source only: cut. Review-log conflict 6 corrected.
+- Med, C++ sync errors: `UE::ToolsetRegistry::RaiseScriptError` has no doc page: cut. Checking the plugin's alternative found a further error: the 5.9 `UKismetSystemLibrary::RaiseScriptError` API page and header take the message only, so the plugin's `EScriptExceptionType` call does not compile. Line now uses the documented one-argument form.
+- Med, unsourced build details: cut the base-ini/C++-default line, the launcher proxy inventory line and the `ProgrammaticToolset` absence line. Local evidence stays here: `BaseEditorPerProjectUserSettings.ini` sets `bAutoStartServer=True` over a C++ default of false; `Extras/Proxy` holds only `.tps` files; no `ProgrammaticToolset` in the 5.9.0 install. Added the UModelContextProtocolSettings API page (Config=EditorPerProjectUserSettings, the three keys, module `ModelContextProtocol`), which backs the ini line.
+- Med, Live Coding: added the ULiveCodingToolset API page (`CompileLiveCoding` returns `UAsyncFunctionResultString`; `IsLiveCodingReady`, `EnableLiveCoding`).
+- Med, client config: only the entry name `unreal-mcp` is fixed; `"type": "http"` now applies to `.mcp.json` only.
+- Low: cut the `MinimalAPI` alternative and the `UToolCallAsyncResult` note (absence is source-only). Condensed the toolset docstring line in our own words. Agent skill choice now lists all three forms (Markdown, Python, UAsset).
+
+Rejected:
+- Low, part: keep the "new UFUNCTION needs restart; Epic's plugin says no restart" note and the setup note on the plugin's stale defaults. Epic's plugin is in the official Claude Code marketplace. An agent can load it next to ours, so the conflict must be settled where the agent reads it. Both notes are backed by the 5.9 MCP doc and the settings API page.
+
+YAML check and `claude plugin validate .` pass (same two existing warnings).
