@@ -1,7 +1,7 @@
 {
   "name": "aaa-gamedev-skills",
   "version": "1.2.0",
-  "description": "Unreal Engine 5.9 skills for AAA game development, holding only what Claude Opus 5.5 or GPT-6.3 Astra got wrong or incomplete in a blind closed-book test. No trivia; every fact sourced.",
+  "description": "Unreal Engine 5.9 skills that fix what AI agents get wrong: retired defaults, deprecated cvars and APIs, production traps. Only facts Claude Opus 5.5 and GPT-6.3 Astra missed in a blind test, each verified against Epic docs. 32 terse skills, loaded on demand.",
   "author": {
     "name": "multipliedtwice",
     "url": "https://github.com/multipliedtwice"
