@@ -55,6 +55,7 @@ description: "Terrain in UE 5.9 - Landscape sizing and components, edit layers a
 ## Grass and scatter
 - Landscape grass types or PCG GPU grass (samples RVT and grass maps on GPU, 5.6+).
 - 5.8: grass weight shader per-channel layout; less shader code.
+- Grass instance count: `UGrassInstancedStaticMeshComponent::GetNumRenderInstances()` (prebuilt trees via `AcceptPrebuiltTree`).
 - See vegetation-foliage and pcg-procedural skills.
 
 ## References
@@ -71,3 +72,4 @@ description: "Terrain in UE 5.9 - Landscape sizing and components, edit layers a
 - https://dev.epicgames.com/community/learning/knowledge-base/nK7J/unreal-engine-introduction-to-mesh-terrain
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-material-expressions-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-and-exporting-landscape-heightmaps-in-unreal-engine
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Foliage/UGrassInstancedStaticMeshCompone-

@@ -4,7 +4,7 @@
 
 Agent skills for AAA game development in Unreal Engine 5.9. They follow the Agent Skills format and work in Claude Code, Codex, Gemini CLI and other agents that read `SKILL.md` folders.
 
-Each skill holds only what frontier models get wrong. Every skill line was turned into a closed-book question and answered blind by Claude Opus 5.5 and GPT-6.3 Astra, with the skills hidden. Lines that both models answered fully correctly were cut as trivia; an external Astra review kept back 98 of them as traps or unreliable facts. Result: 1022 lines kept of 1679 tested, 657 cut (39%). What remains is version-specific defaults, cvars, budgets, traps and failure modes, each backed by a source. Start with `ue-release-overview`: it maps 5.9 feature maturity, toolchains, upgrade breakers and which skill to load next.
+Each skill holds only what frontier models get wrong. Every skill line was turned into a closed-book question and answered blind by Claude Opus 5.5 and GPT-6.3 Astra, with the skills hidden. Lines that both models answered fully correctly were cut as trivia; an external Astra review kept back 98 of them as traps or unreliable facts. Result: 1022 lines kept of 1679 tested, 657 cut (39%). Version 1.2.0 added a second batch: 287 claims mined from another public UE skill set got the same blind test. 113 both-correct claims were dropped as trivia. The other 174 were checked against Epic sources: 132 verified facts were added (about 157 skill lines); 42 were not (34 unverified, 1 contradicted, 7 already covered or off-target). Total: 1154 of 1966 tested items kept (41% cut). What remains is version-specific defaults, cvars, budgets, traps and failure modes, each backed by a source. Start with `ue-release-overview`: it maps 5.9 feature maturity, toolchains, upgrade breakers and which skill to load next.
 
 ## Skills
 
@@ -21,7 +21,7 @@ Each skill holds only what frontier models get wrong. Every skill line was turne
 - `landscape-terrain`: Landscape sizing, edit layers, Nanite landscape, RVT, Mesh Terrain.
 - `vegetation-foliage`: Nanite Foliage, Dynamic Wind, Procedural Vegetation Editor.
 - `animation-systems`: AnimBP performance, Budget Allocator, Motion Matching, retargeting, UAF.
-- `metahuman-characters`: MetaHuman LODs, grooms, required cvars, Crowds, Animator.
+- `metahuman-characters`: MetaHuman LODs, grooms, required cvars, Crowds, Animator scripting, Live Link, Creator Python.
 - `chaos-cloth-physics`: Panel Cloth, destruction, networked physics, substepping, CVD.
 - `niagara-vfx`: Effect Types, stateless emitters, Data Channels, authoring rules, profiling.
 - `gameplay-framework-networking`: Iris, Mover vs CMC, StateTree, Mass, Common UI input.
@@ -35,7 +35,11 @@ Each skill holds only what frontier models get wrong. Every skill line was turne
 - `ui-input-accessibility`: UMG performance, Common UI, MVVM, Enhanced Input remapping, accessibility, localization.
 - `audio-systems`: MetaSounds, concurrency, voice budgets, stream caching, platform audio settings, WASAPI backend.
 - `shipping-platform-validation`: Shipping config, data validation, Gauntlet, crash reporting, GPU crash debugging, Turnkey, public cert info.
-- `garment-authoring`: CLO/Marvelous prep, sim vs render mesh, skin weight transfer, tethers, backstops, layered garments.
+- `garment-authoring`: CLO/Marvelous prep, sim vs render mesh, skin weight transfer and scripting, tethers, backstops, layered garments.
+- `sequencer-cinematics`: Level Sequence Python, binding IDs, time units, 5.9 time warp and marked frame ranges, camera cuts, playback state.
+- `statetree-mover`: StateTree execution contexts, component, Python asset editing; Mover backends, modes, effects, layered moves.
+- `content-import-data-driven`: Interchange FBX settings, reimport rules, composite DataTables, gameplay tag queries, save games.
+- `web-wasm-platform`: Web tiers, WasmTargetSettings, cross-origin isolation headers, deploy scripts, hosting limits.
 
 ## Install
 

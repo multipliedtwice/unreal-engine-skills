@@ -32,6 +32,8 @@ description: "UI, input, accessibility and localization in UE 5.9 - UMG performa
 - C++ custom triggers override `UpdateState_Implementation`, returning None, Ongoing or Triggered.
 - Set the mapping's Player Mappable Key Settings and check Register with settings.
 - `Save Settings` writes the SaveGame slot `EnhancedInputUserSettings`.
+- `InputMappingContext.mappings` is deprecated: use `default_key_mappings` (`InputMappingContextMappingData`).
+- Combo trigger (`UInputTriggerCombo`) deprecated in 5.8: unreliable, can corrupt mapping contexts in the editor.
 
 ## Accessibility
 - Screen reader support: Windows third-party readers and VoiceOver on iOS.
@@ -74,3 +76,5 @@ description: "UI, input, accessibility and localization in UE 5.9 - UMG performa
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/common-ui-quickstart-guide-for-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/CommonUI/UCommonActivatableWidget/BP_GetDesiredFocusTarget
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/InputMappingContext?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes

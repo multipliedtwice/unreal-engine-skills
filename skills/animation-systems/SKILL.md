@@ -52,6 +52,7 @@ description: "Character animation runtime and tools in UE 5.9 - Animation Bluepr
 - 5.7: crotch height + floor constraint stop pelvis/feet sinking on odd proportions.
 - 5.8: foot plane/toe definition; Retarget Override Sets swap op setups in one asset at runtime.
 - 5.8: RigMapper (Beta) for facial curves (ARKit to MetaHuman).
+- Modular Control Rig: `UControlRig::GetRigModulePrefix()` (e.g. `Arm/`). `GetRigModuleNameSpace` removed in 5.8.
 
 ## Mutable
 - Dataless customizable objects: parameters at runtime, faster compiles, normal packaging/encryption.
@@ -69,3 +70,4 @@ description: "Character animation runtime and tools in UE 5.9 - Animation Bluepr
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7
 - https://dev.epicgames.com/community/learning/knowledge-base/xBZp/unreal-engine-performance-tips-tricks-animation
 - https://dev.epicgames.com/community/learning/knowledge-base/nWWx/unreal-engine-unreal-animation-framework-uaf-faq
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ControlRig/UControlRig

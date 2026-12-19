@@ -7,6 +7,7 @@ description: "Audio in UE 5.9 - MetaSounds, sound concurrency and voice limits, 
 
 ## MetaSounds
 - 5.8: MetaSound Templates: C++ UStructs that rebuild a graph from exposed properties.
+- 5.6: `UMetaSoundSource::OnGeneratorInstanceCreated/Destroyed` replaced by `OnGeneratorInstanceInfoCreated/Destroyed`.
 
 ## Concurrency (voice control)
 - Source Buses take two Max Count slots: source plus bus.
@@ -54,3 +55,4 @@ description: "Audio in UE 5.9 - MetaSounds, sound concurrency and voice limits, 
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-insights-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/VirtualizationMode
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-6-release-notes

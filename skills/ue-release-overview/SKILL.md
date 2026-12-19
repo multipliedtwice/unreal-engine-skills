@@ -44,9 +44,18 @@ description: "Entry point for Unreal Engine 5.9 work - release status, feature m
 - 5.8: SSGI deprecated (Lumen GI supersedes).
 - 5.8: `FastGeoStreaming.ini` renamed `DefaultFastGeoStreaming.ini`.
 
+## C++ API breakers to remember
+- 5.8 removed `UWorldSubsystem::UpdateStreamingState()` and `TWriteToString` (use `TStringBuilder`).
+- 5.8 moved log category macros to `LogCategory.h`.
+- 5.8 removed `FVisualLogger::ArrowLogf`, `CircleLogf`, `GeometryShapeLogf`.
+- 5.6: `AGameModeBase::DispatchPostLogin` deprecated; override `OnPostLogin`.
+- 5.5: busy-wait APIs replaced by oversubscription (fixes common deadlocks).
+- `UTickableWorldSubsystem` subclasses must call `Super::Initialize` / `Deinitialize`, or ticking never starts or stops.
+
 ## New platform targets
 - Web (Experimental): WebAssembly + WebGPU; mobile deferred (desktop) and mobile forward tiers. No Nanite, VSM or HWRT.
 - Web needs emsdk 6.0.10 (`WASM_EMSDK_ROOT`) and a Wasm-enabled engine. wasm64 with MEMORY64=2: heap capped at 4 GB. Launcher needs Python 3.
+- Web details (tiers, headers, hosting, deploy): web-wasm-platform.
 - OpenXR spatial anchors (Beta).
 
 ## EULA changes (effective Dec 10, 2026)
@@ -67,9 +76,10 @@ description: "Entry point for Unreal Engine 5.9 work - release status, feature m
 ## Where to go next
 - Rendering: nanite-geometry, lumen-lighting, megalights-shadows, substrate-materials, tsr-upscaling-post, shader-compilation-pso, procedural-material-authoring.
 - World: world-partition-streaming, pcg-procedural, landscape-terrain, vegetation-foliage.
-- Characters: animation-systems, metahuman-characters, chaos-cloth-physics, garment-authoring.
-- Gameplay: gameplay-framework-networking, gameplay-abilities, ai-navigation, ui-input-accessibility, audio-systems, niagara-vfx.
-- Pipeline: cooking-packaging-zen, source-control-team-workflow, performance-profiling, memory-asset-streaming, shipping-platform-validation, editor-automation-mcp-python.
+- Characters: animation-systems, metahuman-characters, chaos-cloth-physics, garment-authoring, sequencer-cinematics.
+- Gameplay: gameplay-framework-networking, statetree-mover, gameplay-abilities, ai-navigation, ui-input-accessibility, audio-systems, niagara-vfx.
+- Pipeline: cooking-packaging-zen, source-control-team-workflow, performance-profiling, memory-asset-streaming, shipping-platform-validation, editor-automation-mcp-python, content-import-data-driven.
+- Platforms: web-wasm-platform.
 
 ## References
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-and-software-specifications-for-unreal-engine
@@ -82,3 +92,10 @@ description: "Entry point for Unreal Engine 5.9 work - release status, feature m
 - https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9
 - https://www.unrealengine.com/news/the-road-to-ue-6
 - https://www.unrealengine.com/news/an-update-on-blueprints-and-the-path-to-ue6
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UWorldSubsystem?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UWorldSubsystem?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/TWriteToString?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/FVisualLogger?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/FVisualLogger?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UTickableWorldSubsystem
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-5-release-notes

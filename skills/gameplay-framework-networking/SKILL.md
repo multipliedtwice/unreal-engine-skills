@@ -23,6 +23,7 @@ description: "Gameplay framework and multiplayer in UE 5.9 - Iris replication (e
 - Iris is opt-in. Legacy replication stays supported, no deprecation planned. Legacy can win at low player counts: profile both.
 - Iris NetSerializers must not touch the object in Deserialize/Dequantize (dispatch happens later). Avoid custom serializers when possible.
 - 5.8: clearer protocol-mismatch errors, lifecycle warnings, RPC DoS detection re-enabled.
+- Iris start hook: `AActor::OnReplicationStartedForIris(const FOnReplicationStartedParams&)`. `NetUpdateFrequency`: use `GetNetUpdateFrequency` / `SetNetUpdateFrequency`.
 
 ## Server cost and hitches (any replication system)
 - Cut gathering first: net dormancy, relevancy/filtering. Biggest win.
@@ -43,6 +44,7 @@ description: "Gameplay framework and multiplayer in UE 5.9 - Iris replication (e
 - Decision: Mover is "yet untested" (Epic). Pick Mover only for rollback, networked physics or non-capsule movement.
 
 ## StateTree
+- C++/Python API details (execution contexts, component, asset editing) and Mover API: statetree-mover.
 - 5.9: runtime completion status per state/task; forced transitions skip entry conditions.
 - 5.9: global evaluators/tasks keep data across root-to-root transitions.
 - 5.8: explicit starting state; out-of-date tracking; reversible property bindings.
@@ -80,3 +82,4 @@ description: "Gameplay framework and multiplayer in UE 5.9 - Iris replication (e
 - https://forums.unrealengine.com/t/mover-2-0-upgrade-path/2691288
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/replicating-uobjects-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-network-dormancy-in-unreal-engine
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/AActor

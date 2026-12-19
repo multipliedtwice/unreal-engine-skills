@@ -36,6 +36,9 @@ description: "Forests and foliage in UE 5.9 - Nanite Foliage (Assemblies, Voxels
 - Per-mesh cap on individually simulated instances overrides project default 256.
 - Wind data from USD (Interchange, Dynamic Wind schema) or JSON import. Pre-setup meshes: import again, not reimport.
 - Drive weather from BP: Dynamic Wind subsystem > Update Wind Parameters.
+- Update Wind Parameters takes the whole `FDynamicWindParameters` struct (direction, speed, amplitude, wind texture, flutter ramps): read, modify, write back.
+- Units: Wind Speed m/s; Dynamic Wind Force Strength is pressure in pascals; Wind Direction = where the wind blows toward (world space).
+- Only Instanced Skinned Mesh components whose Transform Provider is a Dynamic Wind Data asset register with the wind system.
 - Debug: `DynamicWind.Debug.Bone.Enable`, `DynamicWind.Flutter.DebugIsolate`, `DynamicWind.OverrideSpeed`.
 - Enabling PVE enables Dynamic Wind (brings Interchange/USD plugins).
 
@@ -64,3 +67,4 @@ description: "Forests and foliage in UE 5.9 - Nanite Foliage (Assemblies, Voxels
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7
 - https://forums.unrealengine.com/t/required-structure-for-skeletal-mesh-nanite-assembly-using-usd-and-the-future-roadmap-for-nanite-foliage/2701126
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/open-world-tools-property-reference-in-unreal-engine
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UInstancedSkinnedMeshComponent

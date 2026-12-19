@@ -32,6 +32,7 @@ description: "Open-world layout and streaming in UE 5.9 - World Partition Runtim
 - `wp.Runtime.PlayerController.ForceUsingCameraAsStreamingSource 1` for camera-driven games.
 - Cell priority per partition; source priority per source. Separate settings.
 - `wp.Runtime.MaxLoadingStreamingCells` default 4.
+- Streaming source component `target_hlod_layer(s)` deprecated: use `TargetGrids`.
 
 ## Data Layers
 - Each unique Runtime Data Layer combination on actors in a cell = its own streaming level. Many layers on shared actors multiply levels.
@@ -96,3 +97,4 @@ description: "Open-world layout and streaming in UE 5.9 - World Partition Runtim
 - https://dev.epicgames.com/community/learning/knowledge-base/kjGB/unreal-engine-tech-note-world-partition-spatially-loaded-actors-are-always-loaded
 - https://dev.epicgames.com/community/learning/knowledge-base/4yOE/unreal-engine-world-partition-how-to-handle-actors-falling-through-the-world
 - https://dev.epicgames.com/community/learning/knowledge-base/r6wl/unreal-engine-world-building-guide
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/WorldPartitionStreamingSourceComponent?application_version=5.9

@@ -287,3 +287,54 @@ Content lines per skill, before -> after (after includes routing lines and clean
 - `vegetation-foliage`: 51 -> 34
 - `world-partition-streaming`: 76 -> 63
 - Total: 1703 -> 1045
+
+## Competitor-derived additions (v1.2.0)
+
+Source of leads: github.com/kevinpbuckley/unreal-engine-skills (no license). Only facts were taken as leads; every kept fact was re-verified against Epic sources and written in our own words. No text was copied.
+
+Method:
+- Mined 287 claims from that skill set across 12 topics (sequencer/cinematics, StateTree/Mover, content import, data-driven, save/load, skin weights/grooms, MetaHuman, Niagara, editor Python/testing, C++ engine systems, web/Wasm, other areas). Each became one closed-book question.
+- Claude Opus 5.5 and GPT-6.3 Astra answered blind, with our skills hidden. Opus graders marked each answer correct, partial or wrong against the key (strict: the non-obvious part decides).
+- Candidates: claims where at least one model was partial or wrong. Claims both models got fully right were dropped as trivia.
+- Each candidate was checked with bsk against official Epic sources only: dev.epicgames.com docs, release notes, C++ and Python API reference, Epic staff posts. A local 5.9.0 install was used only to find names; source-only claims were dropped.
+- Verified facts went into existing skills where they fit and into four new skills: `sequencer-cinematics`, `statetree-mover`, `content-import-data-driven`, `web-wasm-platform`. Routing added to `ue-release-overview` and README.
+
+Counts:
+- Tested: 287.
+- Both correct, dropped as trivia: 113. Candidates: 174.
+- Verified against Epic sources: 136 (86 confirmed, 50 partly confirmed; only the confirmed part was used).
+- Dropped as unverified: 34 (28 found only in engine source, 6 with no source found).
+- Contradicted by Epic sources: 4 (below). Three were replaced by the Epic-backed fact; one was dropped.
+- Verified but not added: 7 (already covered by our skills, or the confirmed part was not the missed fact).
+- Added: 132 facts. 5.9 lines kept overall: 1154 of 1966 tested (41% cut).
+
+Contradictions found in the competitor's claims:
+- StateTree: claims C++ `AddTransition` cannot be called from Python, so transitions need `import_text`. The 5.9 Python API has `StateTreeState.add_transition(...)`.
+- Mover: recommends `bAcceptExternalMovement`. It is deprecated; external movement is always accepted and `SetOperationalMode` hands control to other systems.
+- Low-level tests: describes a hand-made Program target with a `LowLevelTestsRunner` dependency built in the Test configuration. Epic's docs use `TestModuleRules` / `TestTargetRules` and a normal Development build.
+- Grooms: says a groom without width defaults to 0.01 cm. Epic's "Using Alembic for Grooms" page says 1 cm; engine source says 0.01 cm. Dropped as unresolved.
+- Also found: their StateTree key treats `FinishTask` on a weak execution context as missing; `FStateTreeWeakExecutionContext::FinishTask` exists.
+
+Conflict resolved in our own skills:
+- `editor-automation-mcp-python` said embedded Python 3.11.8. The 5.9 release notes say "Upgraded Python to 3.13.17 (CY2026 VFX Reference Platform)" and "Retired 3.11 Python and packages"; the local 5.9.0 install ships `Python3/3.13`. Epic's "Scripting the Unreal Editor Using Python" page still says 3.11.8 (stale). Fixed to 3.13.17.
+
+Version 1.2.0. README and manifests updated with the new numbers.
+
+## Astra v1.2.0 round 1
+
+Input: Astra review of v1.2.0 (3 high, 5 med, 1 low, `VERDICT: CHANGES NEEDED`). Each factual finding was checked with bsk against the cited Epic page.
+
+Accepted (all 9):
+- High, `statetree-mover`: layered moves were shown as the way to go. The Mover 5.9 upgrade guide says instanced movement modifiers replace layered moves and struct modifiers, and deprecates the `TSharedPtr` queue overloads for 6.0. Rewrote the section: `QueueInstancedMovementModifier(FQueueInstancedMovementModifierParams)`, `FQueueInstantMovementEffectParams`, layered-move API marked legacy. `SetOperationalMode` line now names `ExternalControl` / `Active` and `bWarnOnExternalMovement` (same guide).
+- High, `statetree-mover`: `SetStateTreeReference` does nothing while logic runs (UStateTreeComponent API: "won't be set if the logic is running"). Added stop/set/start.
+- High, `metahuman-characters`: depth processing also takes iPhone/iPad TrueDepth footage. The calibration and Generate Depth steps apply to stereo only (Animation from Depth Data page). Fixed.
+- Med, `sequencer-cinematics`: `ForceRestoreState` takes effect only if set before the sequence starts playing (SetCompletionModeOverride API). Added.
+- Med, `sequencer-cinematics`: `set_marked_frame_comment` sets Comment; Label is a separate field (FMovieSceneMarkedFrame API). Fixed.
+- Med, `web-wasm-platform`: 5.9 notes list two tiers, mobile deferred (desktop) and mobile forward; full desktop deferred is under investigation. SM5 is now described as an exposed setting only.
+- Med, `metahuman-characters`: the preview-toolset removal was cited from a page with "5-8" in its URL. Now cites the MetaHuman 5.9 release notes, which list the four removed plugins.
+- Med, README/manifests: counts mixed facts and lines. Now: 1154 of 1966 tested items kept; the batch added 132 verified facts, about 157 content lines (1045 before, 1202 after, `extract_lines.py`). README now says all 174 candidates were checked against Epic sources: 132 added, 42 not added (34 unverified, 1 contradicted, 7 already covered or off-target).
+- Low, `metahuman-characters`: dynamic montage line now states the trap: a matching Slot node must exist in the AnimGraph; montages play only through Slots (Animation Slots page).
+
+Rejected: none.
+
+REFERENCES.md regenerated. YAML check and `claude plugin validate .` pass.

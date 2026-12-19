@@ -45,6 +45,7 @@ Plugin: Gameplay Abilities. General replication and Iris: gameplay-framework-net
 - Activate via `TryActivateAbility` (runs `CanActivateAbility` then `CallActivateAbility`).
 - Cost and cooldown are GE classes. `CommitAbility` applies both; `CommitAbilityCost` / `CommitAbilityCooldown` split the timing.
 - Commit predicts only inside a scoped prediction window: `ActivateAbility` callstack or some Ability Task callbacks.
+- Default ability tags: `SetAssetTags` (was `AbilityTags`), constructor only. NonInstanced abilities deprecated since 5.5.
 
 ## Instancing and replication policy
 - Instanced per Execution: new object each run. Fine for rare abilities only.
@@ -84,3 +85,5 @@ Plugin: Gameplay Abilities. General replication and Iris: gameplay-framework-net
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/FPredictionKey
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UGameplayAbility
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-component-and-gameplay-attributes-in-unreal-engine
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UGameplayAbility/SetAssetTags
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-5-release-notes

@@ -1,6 +1,6 @@
 ---
 name: garment-authoring
-description: "Garment and clothing asset pipeline for Chaos Cloth in UE 5.9 - DCC prep (CLO/Marvelous Designer), render vs sim mesh, Panel Cloth / Cloth Asset Dataflow setup, skin weight transfer (Inpaint Weights), Max Distance, Long Range Attachments, backstops, Anim Drive, Proxy Deformer, layered garments, sim budgets, Skeletal Mesh clothing data, Outfit Assets. Load for \"garment\", \"clothing\", \"fabric\", \"Marvelous Designer\", \"CLO\", \"cloth clipping\", \"cloth skin weights\", \"Transfer Skin Weights\", \"Max Distance\", \"backstop\", \"Long Range Attachment\", \"Anim Drive\", \"self-collision\", \"sim mesh\", \"Proxy Deformer\", \"Outfit Asset\", \"cloth teleport\", \"cloth LOD\", \"seam import\"."
+description: "Garment and clothing asset pipeline for Chaos Cloth in UE 5.9 - DCC prep (CLO/Marvelous Designer), render vs sim mesh, Panel Cloth / Cloth Asset Dataflow setup, skin weight transfer (Inpaint Weights), Max Distance, Long Range Attachments, backstops, Anim Drive, Proxy Deformer, layered garments, sim budgets, Skeletal Mesh clothing data, Outfit Assets, scripted skin weights (SkinWeightModifier, Geometry Script, weight profiles). Load for \"garment\", \"clothing\", \"fabric\", \"Marvelous Designer\", \"CLO\", \"cloth clipping\", \"cloth skin weights\", \"Transfer Skin Weights\", \"Max Distance\", \"backstop\", \"Long Range Attachment\", \"Anim Drive\", \"self-collision\", \"sim mesh\", \"Proxy Deformer\", \"Outfit Asset\", \"cloth teleport\", \"cloth LOD\", \"seam import\", \"SkinWeightModifier\", \"skin weights python\", \"skin weight profile\"."
 ---
 
 # Garment Authoring for Chaos Cloth (UE 5.9)
@@ -29,6 +29,14 @@ Solver, physics, destruction and networking: chaos-cloth-physics. MetaHuman bodi
 - Closest Point On Surface: fast; like Maya Copy Smooth Skin Weights. Bad for loose garments.
 - Inpaint Weights: copies only matches within RadiusPercentage and NormalThreshold; solves the rest.
 - Low-res sim mesh gives poor weights: pass a denser Transfer Weights Collection (two-stage transfer).
+
+## Skin weights by script (Python / Geometry Script)
+- `SkinWeightModifier.set_vertex_weights(v, weights, replace_all=False)`: to drop an influence pass `replace_all=True` (Epic's example).
+- Weights stay as supplied until `CommitWeightsToSkeletalMesh()` or `NormalizeVertexWeights()` / `NormalizeAllWeights()`.
+- Transfer with `OutputTargetMeshBones.TARGET_BONES`: weights on bones missing from the target are skipped, with an Output Log error. Make target bones a superset.
+- `compute_smooth_bone_weights` options: `distance_weighing_type` `DIRECT_DISTANCE` or `GEODESIC_VOXEL` (uses `voxel_resolution`), `stiffness`, `max_influences`.
+- Layered garments: `layered_mesh_support` retries a failed normal test with a flipped normal (inner/outer layers face opposite ways).
+- Alternate weight profiles: import with `FSkinWeightsUtilities::ImportAlternateSkinWeight(Mesh, Path, LOD, ProfileName, bIsReimport)`; switch at runtime with `SetSkinWeightProfile(Name, Layer)`.
 
 ## Constraints that stop clipping and stretch
 - Wire Max Distance kinematic vertices into LRA Fixed End Set. Supports several zero-distance islands.
@@ -77,3 +85,10 @@ Solver, physics, destruction and networking: chaos-cloth-physics. MetaHuman bodi
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/ClothComponent/ForceNextUpdateTeleportandReset
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/ClothComponent/ForceNextUpdateTeleport
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/SkinWeightModifier?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/OutputTargetMeshBones?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/GeometryScript_BoneWeights?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/GeometryScriptSmoothBoneWeightsOptions?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/GeometryScriptTransferBoneWeightsOptions?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Editor/UnrealEd/FSkinWeightsUtilities/ImportAlternateSkinWeight
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/USkinnedMeshComponent/SetSkinWeightProfile
