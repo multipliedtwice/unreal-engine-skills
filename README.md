@@ -4,7 +4,9 @@
 
 Agent skills for AAA game development in Unreal Engine 5.9. They follow the Agent Skills format and work in Claude Code, Codex, Gemini CLI and other agents that read `SKILL.md` folders.
 
-Each skill holds only what frontier models get wrong. Every skill line was turned into a closed-book question and answered blind by Claude Opus 5.5 and GPT-6.3 Astra, with the skills hidden. Lines that both models answered fully correctly were cut as trivia; an external Astra review kept back 98 of them as traps or unreliable facts. Result: 1022 lines kept of 1679 tested, 657 cut (39%). Version 1.2.0 added a second batch: 287 claims mined from another public UE skill set got the same blind test. 113 both-correct claims were dropped as trivia. The other 174 were checked against Epic sources: 132 verified facts were added (about 157 skill lines); 42 were not (34 unverified, 1 contradicted, 7 already covered or off-target). Total: 1154 of 1966 tested items kept (41% cut). What remains is version-specific defaults, cvars, budgets, traps and failure modes, each backed by a source. Start with `ue-release-overview`: it maps 5.9 feature maturity, toolchains, upgrade breakers and which skill to load next.
+Each skill holds only what frontier models get wrong. Every line is tested blind: Claude Opus 5.5 and GPT-6.3 Astra answer it as a closed-book question with the skills hidden, and lines both models answer correctly are cut as trivia. What remains is version-specific defaults, cvars, budgets, traps and failure modes, each backed by an Epic source. Method: [docs/MAINTAINING.md](docs/MAINTAINING.md). Test results per release: [docs/review-log.md](docs/review-log.md).
+
+Start with `ue-release-overview`: it maps 5.9 feature maturity, toolchains, upgrade breakers and which skill to load next.
 
 ## Skills
 

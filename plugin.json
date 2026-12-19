@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aaa-gamedev-skills",
   "version": "1.2.0",
-  "description": "Unreal Engine 5.9 skills for AAA game development, holding only what Claude Opus 5.5 or GPT-6.3 Astra got wrong or incomplete in a blind closed-book test. Trivia removed: 1154 of 1966 tested items kept, 41% cut.",
+  "description": "Unreal Engine 5.9 skills for AAA game development, holding only what Claude Opus 5.5 or GPT-6.3 Astra got wrong or incomplete in a blind closed-book test. No trivia; every fact sourced.",
   "author": {
     "name": "multipliedtwice",
     "url": "https://github.com/multipliedtwice"
