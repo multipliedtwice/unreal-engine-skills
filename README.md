@@ -2,9 +2,16 @@
 
 [![skills.sh](https://skills.sh/b/multipliedtwice/unreal-engine-skills)](https://skills.sh/multipliedtwice/unreal-engine-skills)
 
-Agent skills for AAA game development in Unreal Engine 5.9. They follow the Agent Skills format and work in Claude Code, Codex, Gemini CLI and other agents that read `SKILL.md` folders.
+Your agent's Unreal knowledge is stale. Most of the material models learned from predates 5.7–5.9, so they confidently give retired defaults, deprecated cvars and APIs that no longer behave as described. You find out at compile time, in a hitch on device, or in a cook that fails at 3 a.m.
 
-Each skill holds only what frontier models get wrong. Every line is tested blind: Claude Opus 5.5 and GPT-6.3 Astra answer it as a closed-book question with the skills hidden, and lines both models answer correctly are cut as trivia. What remains is version-specific defaults, cvars, budgets, traps and failure modes, each backed by an Epic source. Method: [docs/MAINTAINING.md](docs/MAINTAINING.md). Test results per release: [docs/review-log.md](docs/review-log.md).
+These skills fix exactly that, and nothing else:
+
+- **Only what models get wrong.** Every line was quizzed blind on Claude Opus 5.5 and GPT-6.3 Astra. If both already knew it, it was cut, unless it is a trap they still fall into in practice. No tutorials, no restated docs, no context wasted on things your agent already knows.
+- **Verified, not generated.** Every number, cvar, default and version claim is checked against Epic's docs or release notes and linked. Example: Epic's Python page still says 3.11.8; 5.9 actually ships Python 3.13.17.
+- **Production focus.** Budgets, traps and failure modes for Lumen, MegaLights, Nanite, Substrate, World Partition, PCG, MetaHumans, cloth, GAS, Iris, PSO hitches, cooking and shipping.
+- **Small and loaded on demand.** 32 terse skills; the agent pulls in only the one the task needs.
+
+Works in Claude Code, Codex, Gemini CLI and any agent that reads `SKILL.md` folders.
 
 Start with `ue-release-overview`: it maps 5.9 feature maturity, toolchains, upgrade breakers and which skill to load next.
 
@@ -76,9 +83,9 @@ Gemini CLI:
 gemini extensions install https://github.com/multipliedtwice/unreal-engine-skills
 ```
 
-## Sources and review
+## Sources
 
-Claude Opus researched and wrote the skills from Epic's 5.9 documentation, release notes, Epic Developer Community articles, forums and vendor guides. Five source review rounds checked each claim against a different source tier, and external GPT review rounds (Astra) audited accuracy until convergence. Then the aha test pruned everything both models already knew. Every source is listed in `REFERENCES.md`; the review history is in `docs/review-log.md`. To update the set for a new engine version, follow `docs/MAINTAINING.md`; the test tooling is in `tools/aha/`.
+All sources are in `REFERENCES.md` and in each skill's `## References`. How the set is tested and updated for a new engine version: `docs/MAINTAINING.md`.
 
 Not affiliated with Epic Games. Unreal Engine is a trademark of Epic Games, Inc.
 
