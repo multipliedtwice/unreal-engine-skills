@@ -40,7 +40,7 @@ description: "Entry point for Unreal Engine 5.9 work - release status, feature m
 - Process EXR panel removed; use Transcode to EXR or TMV Transcoder.
 
 ## Earlier breakers to remember (5.7/5.8)
-- 5.8: Zen cooked output store default for new projects. `AllowRemoteNetworkService` renamed `RemoteNetworkService`.
+- 5.8: Zen cooked output store on by default (not for projects that disabled it). `AllowRemoteNetworkService` renamed `RemoteNetworkService`.
 - 5.8: SSGI deprecated (Lumen GI supersedes).
 - 5.8: `FastGeoStreaming.ini` renamed `DefaultFastGeoStreaming.ini`.
 

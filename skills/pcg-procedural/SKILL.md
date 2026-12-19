@@ -33,6 +33,8 @@ description: "Procedural Content Generation (PCG) framework in UE 5.9 - generati
 - Componentless primitives: PCG FastGeo Interop plugin + `pcg.RuntimeGeneration.ISM.ComponentlessPrimitives 1`.
 - Known (Epic staff, 5.8): GPU runtime-generated PCG fully regenerates after resolution changes; GPU resources are transient.
 - `GenerateLocal` is not replicated. Networked generation: `Generate(bForce)` (NetMulticast, reliable).
+- 5.8 moved runtime-gen API from `UPCGComponent` to `IPCGGraphExecutionSource`: `UPCGSubsystem::RefreshRuntimeGenExecutionSource` / `RefreshAllRuntimeGenExecutionSources`, not `...RuntimeGenComponent`.
+- Burst events (viewport resize): `DirtyRuntimeGenExecutionSources` defers to one refresh next tick. `ChangeType` `GenerationGrid` = full cleanup of partition actors and local sources.
 
 ## GPU execution
 - Custom HLSL node: kernels Point Processor / Point Generator / Custom. Source editor via Window > HLSL Source Editor.
@@ -77,5 +79,7 @@ description: "Procedural Content Generation (PCG) framework in UE 5.9 - generati
 - https://forums.unrealengine.com/t/5-8-runtime-generated-pcg-fully-regenerates-on-any-resolution-change-after-a-level-travel/2743126
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/PCG/UPCGComponent/GenerateLocal
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/PCG/UPCGComponent/Generate
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/PCG/UPCGSubsystem/RefreshRuntimeGenExecutionSource
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/PCG/UPCGSubsystem/DirtyRuntimeGenExecutionSources
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/PCGSpatialData?application_version=5.9
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/GeometryScript_MeshDeformers?application_version=5.9

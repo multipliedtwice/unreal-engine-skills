@@ -498,3 +498,35 @@ Version 1.4.1. Skill count unchanged (33). REFERENCES.md regenerated (no change:
 ## Astra v1.4.1 review
 
 - 0 high, 1 med. Accepted: the drafted `ASSERT_THAT` builder-lambda line was cut; both blind models already knew it.
+
+## UnrealXu skills batch (v1.4.2)
+
+Source of leads: github.com/UnrealXu/UnrealEngine5-Skills (UnrealXu, MIT), targets UE 5.6-5.8. Third-party, not an Epic source. Only facts were taken as leads. Every kept fact was re-verified against Epic sources for 5.9 and written fresh in our own words. No text was copied.
+
+UE-only filter: only Unreal Engine facts were mined. Nothing about their MCP tools, routers, module CSVs or invented PCG budgets was quizzed or added.
+
+Method (as v1.4.1):
+- Mined 23 claims across 3 topics (gameplay/UI/input 6, packaging/perf 5, PCG runtime 12). Each became one closed-book question.
+- Claude Opus 5.5 and GPT-6.3 Astra answered blind, with our skills hidden. Graded correct, partial or wrong against the key (strict).
+- Opus: 20 correct, 3 partial, 0 wrong. Astra: 19 correct, 4 partial, 0 wrong.
+- Candidates were checked with bsk against dev.epicgames.com (docs, API reference, release notes) and the local 5.9 install. Engine source alone was not enough to add a line.
+
+Counts:
+- Tested: 23. Both correct, dropped as trivia: 19 (all packaging/perf claims). Candidates: 4.
+- Verified against Epic sources: 2. Added: 2 content lines (`extract_lines.py`: 1313 before, 1315 after), both in `pcg-procedural`.
+  - 5.8 moved the runtime-gen API to `IPCGGraphExecutionSource`: `RefreshRuntimeGenExecutionSource` / `RefreshAllRuntimeGenExecutionSources` (5.9 API reference, 5.8 release notes). Both models guessed `RefreshRuntimeGenSource`.
+  - `DirtyRuntimeGenExecutionSources` defers burst refreshes to the next tick; `GenerationGrid` change type forces full cleanup (5.9 API reference). Both models guessed a wrong name.
+- Dropped: 2.
+  - Not aha (1): plain `DOREPLIFETIME` RepNotify does not fire on an unchanged value. Astra was partial only for omitting `REPNOTIFY_Always`, which the question did not ask for; Opus correct.
+  - Low value (1): shape-grammar `GrammarSelection` replaced only `bGrammarAsAttribute` and `Grammar` (deprecated 5.5). Both models knew `GrammarSelection` and only added a non-existent third deprecated field.
+
+Conflict with our skills (1, soft) and resolution:
+1. Zen cooked output store default in 5.8. Theirs: on by default for all projects. Ours: default for new projects only. The 5.8 release notes say it is enabled by default, and existing projects that disabled Zen store in Project Settings stay off until re-enabled. Neither side was exact. Reworded `cooking-packaging-zen` and `ue-release-overview` to the release-note wording; no lines added.
+
+Credit: leads from UnrealXu/UnrealEngine5-Skills (UnrealXu, MIT). Facts re-verified against Epic sources and written fresh.
+
+Version 1.4.2. Skill count unchanged (33). REFERENCES.md regenerated (2 UPCGSubsystem API pages added).
+
+## Astra v1.4.2 review
+
+- CONVERGED, 1 low applied: `GenerationGrid` cleanup also covers local execution sources (UPCGSubsystem::RefreshRuntimeGenExecutionSource API page).

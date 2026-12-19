@@ -19,7 +19,7 @@ description: "Cooking, packaging and the Derived Data Cache in UE 5.9 - Zen Stor
 - 5.9: DXC toolchain versioning lets hosts share shader cache entries.
 
 ## Zen as cooked output store
-- 5.8: Zen cooked output store is default for new projects. Projects with Zen store disabled keep loose files until switched.
+- 5.8: Zen cooked output store on by default. Projects that disabled Zen store in Project Settings keep loose files until re-enabled.
 - Needs Use Io Store on (default).
 - Persistent build-agent Zen: `[Zen.AutoLaunch] LimitProcessLifetime=false` in DefaultEngine.ini.
 - 5.8: `AllowRemoteNetworkService` renamed `RemoteNetworkService`: None / Unsecured / GeneratedStaticKey (default).

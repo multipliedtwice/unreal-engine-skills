@@ -387,6 +387,8 @@ All sources cited by the skills, grouped by skill. Official Epic documentation f
 - https://forums.unrealengine.com/t/5-8-runtime-generated-pcg-fully-regenerates-on-any-resolution-change-after-a-level-travel/2743126
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/PCG/UPCGComponent/GenerateLocal
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/PCG/UPCGComponent/Generate
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/PCG/UPCGSubsystem/RefreshRuntimeGenExecutionSource
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/PCG/UPCGSubsystem/DirtyRuntimeGenExecutionSources
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/PCGSpatialData?application_version=5.9
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/GeometryScript_MeshDeformers?application_version=5.9
 
