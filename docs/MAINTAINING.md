@@ -69,7 +69,7 @@ Tools and prompts live in `tools/aha/`. Use a work folder outside the repo, or `
 7. Apply: `python -I tools/aha/apply_cut.py <WORK> .`. It deletes the agreed lines and empty headings and prints before/after counts.
 8. Hand cleanup, reviewed with `git diff`: fix orphaned context by merging or restoring the smallest fragment (never a new fact), renumber lists, prune References, trim descriptions to topics still covered.
 9. A skill below about 10 content lines: merge it into the closest skill and update names, cross-references and the routing list in `ue-release-overview`.
-10. Log "Aha prune (vX.Y.Z)" in `docs/review-log.md` with per-skill before/after counts. Keep counts and history out of the README and manifests: they live only in `docs/review-log.md` and the GitHub release notes.
+10. Log "Aha prune (vX.Y.Z)" in `docs/review-log.md` with per-skill before/after counts. Keep counts and history out of the README and manifests: they live only in `docs/review-log.md` and the GitHub release notes. The README says why the set is worth installing (the problem, what makes it different, one verified example), not what was done.
 
 Re-run the aha test on every version bump and for every new model generation. Newer models know more, so more lines become trivia.
 
