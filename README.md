@@ -17,39 +17,39 @@ Start with `ue-release-overview`: it maps 5.9 feature maturity, toolchains, upgr
 
 ## Skills
 
-- `ue-release-overview`: 5.9 status, maturity map, SDKs, upgrade breakers, C++ API renames, routing.
-- `editor-automation-mcp-python`: Unreal MCP setup and defaults, tool search, Unreal Assistant external agents, Epic's Claude Code plugin, editor Python.
-- `mcp-toolset-authoring`: Python and C++ toolsets, error and async reporting, hot reload, runtime manifest, toolset tests, engine agent skills.
-- `nanite-geometry`: Nanite setup, WPO, tessellation, streaming, Nanite ray tracing.
-- `lumen-lighting`: Lumen budgets, Lumen Lite, HWRT/SWRT, content rules, exposure, fog and cloud budgets.
-- `megalights-shadows`: MegaLights, Virtual Shadow Maps, legacy RT shadow deprecation.
-- `substrate-materials`: Substrate GBuffer formats, authoring rules, permutations.
-- `shader-compilation-pso`: PSO precaching, bundled PSO caches, Advanced Shader Delivery.
-- `tsr-upscaling-post`: TSR, screen percentage, ghosting/flicker fixes, tone curve, exposure.
-- `world-partition-streaming`: World Partition, Data Layers, HLOD, FastGeo, streaming source priority, level instances in multiplayer, streaming cvars.
-- `pcg-procedural`: PCG generation modes, GPU execution, runtime cost, networked generation, API deprecations, debugging.
-- `landscape-terrain`: Landscape sizing, edit layers, Nanite landscape, RVT, Mesh Terrain.
-- `vegetation-foliage`: Nanite Foliage, Dynamic Wind, Procedural Vegetation Editor.
-- `animation-systems`: AnimBP performance, Budget Allocator, Motion Matching, retargeting, UAF, native notifies, curve and motion-warping API changes.
-- `metahuman-characters`: MetaHuman LODs, grooms, required cvars, Crowds, Animator scripting, Live Link, Creator Python.
-- `chaos-cloth-physics`: Panel Cloth, destruction, networked physics, substepping, CVD.
-- `niagara-vfx`: Effect Types, stateless emitters, Data Channels, authoring rules, audio data interfaces, profiling.
-- `gameplay-framework-networking`: Iris, push model and net conditions, Mover vs CMC, CMC movement bases, StateTree, Mass API, Common UI input.
-- `performance-profiling`: Insights, Trace and bookmarks, GPU Profiler 2.0, memory, budgets, scalability.
-- `cooking-packaging-zen`: Zen DDC and cooked output, incremental and multi-process cooks.
-- `source-control-team-workflow`: Perforce, OFPA submits, Virtual Assets, UGS, Horde, UBA, Lore.
-- `memory-asset-streaming`: texture and VT pools, hard/soft refs, async and JIT loading, Asset Manager, GC, LLM, allocator, OOM triage.
-- `procedural-material-authoring`: triplanar/local-aligned projection, Material Layers, permutations, MID parameters, noise cost, Custom node.
-- `gameplay-abilities`: GAS ownership and init, replication modes, loose tag replication, attributes, effects and stacking overflow, ability instancing, prediction, cues.
-- `ai-navigation`: WP navmesh builder, invokers, avoidance, StateTree vs BT, Smart Objects, perception, AI API renames.
-- `ui-input-accessibility`: UMG performance, Common UI input config, MVVM, Enhanced Input remapping, key profiles and filtering, accessibility, localization.
-- `audio-systems`: MetaSounds, concurrency, voice budgets, stream caching, platform audio settings, WASAPI backend, subtitles, submix volume, Synesthesia.
-- `shipping-platform-validation`: Shipping config and Target.cs flags, data validation, CQTest, Gauntlet, crash reporting, GPU crash debugging, Turnkey, public cert info.
-- `garment-authoring`: CLO/Marvelous prep, sim vs render mesh, skin weight transfer and scripting, tethers, backstops, layered garments.
-- `sequencer-cinematics`: Level Sequence Python, binding IDs, time units, 5.9 time warp and marked frame ranges, camera cuts, playback events, Movie Render Queue/Graph scripting, camera shakes, Gameplay Cameras.
-- `statetree-mover`: StateTree execution contexts, component, Python asset editing, 5.8 renames; Mover backends, modes, sim state, instanced modifiers.
-- `content-import-data-driven`: Interchange FBX settings, reimport rules, composite DataTables, Data Registries, gameplay tag queries, save games, Game Features and modular components.
-- `web-wasm-platform`: Web tiers, WasmTargetSettings, cross-origin isolation headers, deploy scripts, hosting limits.
+- [`ue-release-overview`](skills/ue-release-overview/SKILL.md): 5.9 status, maturity map, SDKs, upgrade breakers, C++ API renames, routing.
+- [`editor-automation-mcp-python`](skills/editor-automation-mcp-python/SKILL.md): Unreal MCP setup and defaults, tool search, Unreal Assistant external agents, Epic's Claude Code plugin, editor Python.
+- [`mcp-toolset-authoring`](skills/mcp-toolset-authoring/SKILL.md): Python and C++ toolsets, error and async reporting, hot reload, runtime manifest, toolset tests, engine agent skills.
+- [`nanite-geometry`](skills/nanite-geometry/SKILL.md): Nanite setup, WPO, tessellation, streaming, Nanite ray tracing.
+- [`lumen-lighting`](skills/lumen-lighting/SKILL.md): Lumen budgets, Lumen Lite, HWRT/SWRT, content rules, exposure, fog and cloud budgets.
+- [`megalights-shadows`](skills/megalights-shadows/SKILL.md): MegaLights, Virtual Shadow Maps, legacy RT shadow deprecation.
+- [`substrate-materials`](skills/substrate-materials/SKILL.md): Substrate GBuffer formats, authoring rules, permutations.
+- [`shader-compilation-pso`](skills/shader-compilation-pso/SKILL.md): PSO precaching, bundled PSO caches, Advanced Shader Delivery.
+- [`tsr-upscaling-post`](skills/tsr-upscaling-post/SKILL.md): TSR, screen percentage, ghosting/flicker fixes, tone curve, exposure.
+- [`world-partition-streaming`](skills/world-partition-streaming/SKILL.md): World Partition, Data Layers, HLOD, FastGeo, streaming source priority, level instances in multiplayer, streaming cvars.
+- [`pcg-procedural`](skills/pcg-procedural/SKILL.md): PCG generation modes, GPU execution, runtime cost, networked generation, API deprecations, debugging.
+- [`landscape-terrain`](skills/landscape-terrain/SKILL.md): Landscape sizing, edit layers, Nanite landscape, RVT, Mesh Terrain.
+- [`vegetation-foliage`](skills/vegetation-foliage/SKILL.md): Nanite Foliage, Dynamic Wind, Procedural Vegetation Editor.
+- [`animation-systems`](skills/animation-systems/SKILL.md): AnimBP performance, Budget Allocator, Motion Matching, retargeting, UAF, native notifies, curve and motion-warping API changes.
+- [`metahuman-characters`](skills/metahuman-characters/SKILL.md): MetaHuman LODs, grooms, required cvars, Crowds, Animator scripting, Live Link, Creator Python.
+- [`chaos-cloth-physics`](skills/chaos-cloth-physics/SKILL.md): Panel Cloth, destruction, networked physics, substepping, CVD.
+- [`niagara-vfx`](skills/niagara-vfx/SKILL.md): Effect Types, stateless emitters, Data Channels, authoring rules, audio data interfaces, profiling.
+- [`gameplay-framework-networking`](skills/gameplay-framework-networking/SKILL.md): Iris, push model and net conditions, Mover vs CMC, CMC movement bases, StateTree, Mass API, Common UI input.
+- [`performance-profiling`](skills/performance-profiling/SKILL.md): Insights, Trace and bookmarks, GPU Profiler 2.0, memory, budgets, scalability.
+- [`cooking-packaging-zen`](skills/cooking-packaging-zen/SKILL.md): Zen DDC and cooked output, incremental and multi-process cooks.
+- [`source-control-team-workflow`](skills/source-control-team-workflow/SKILL.md): Perforce, OFPA submits, Virtual Assets, UGS, Horde, UBA, Lore.
+- [`memory-asset-streaming`](skills/memory-asset-streaming/SKILL.md): texture and VT pools, hard/soft refs, async and JIT loading, Asset Manager, GC, LLM, allocator, OOM triage.
+- [`procedural-material-authoring`](skills/procedural-material-authoring/SKILL.md): triplanar/local-aligned projection, Material Layers, permutations, MID parameters, noise cost, Custom node.
+- [`gameplay-abilities`](skills/gameplay-abilities/SKILL.md): GAS ownership and init, replication modes, loose tag replication, attributes, effects and stacking overflow, ability instancing, prediction, cues.
+- [`ai-navigation`](skills/ai-navigation/SKILL.md): WP navmesh builder, invokers, avoidance, StateTree vs BT, Smart Objects, perception, AI API renames.
+- [`ui-input-accessibility`](skills/ui-input-accessibility/SKILL.md): UMG performance, Common UI input config, MVVM, Enhanced Input remapping, key profiles and filtering, accessibility, localization.
+- [`audio-systems`](skills/audio-systems/SKILL.md): MetaSounds, concurrency, voice budgets, stream caching, platform audio settings, WASAPI backend, subtitles, submix volume, Synesthesia.
+- [`shipping-platform-validation`](skills/shipping-platform-validation/SKILL.md): Shipping config and Target.cs flags, data validation, CQTest, Gauntlet, crash reporting, GPU crash debugging, Turnkey, public cert info.
+- [`garment-authoring`](skills/garment-authoring/SKILL.md): CLO/Marvelous prep, sim vs render mesh, skin weight transfer and scripting, tethers, backstops, layered garments.
+- [`sequencer-cinematics`](skills/sequencer-cinematics/SKILL.md): Level Sequence Python, binding IDs, time units, 5.9 time warp and marked frame ranges, camera cuts, playback events, Movie Render Queue/Graph scripting, camera shakes, Gameplay Cameras.
+- [`statetree-mover`](skills/statetree-mover/SKILL.md): StateTree execution contexts, component, Python asset editing, 5.8 renames; Mover backends, modes, sim state, instanced modifiers.
+- [`content-import-data-driven`](skills/content-import-data-driven/SKILL.md): Interchange FBX settings, reimport rules, composite DataTables, Data Registries, gameplay tag queries, save games, Game Features and modular components.
+- [`web-wasm-platform`](skills/web-wasm-platform/SKILL.md): Web tiers, WasmTargetSettings, cross-origin isolation headers, deploy scripts, hosting limits.
 
 ## Install
 
