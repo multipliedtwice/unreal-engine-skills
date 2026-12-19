@@ -30,6 +30,7 @@ description: "Niagara VFX performance and architecture in UE 5.9 - Effect Types 
 - Bounds cvars: `fx.Niagara.EmitterBounds.DynamicSnapValue`, `.DynamicExpandMultiplier`, `.FixedExpandMultiplier`.
 - Sorting off by default. When on, runs on GPU and costs index-buffer memory.
 - CPU sort/cull thresholds: `Niagara.GPUSorting.CPUToGPUThreshold`, `Niagara.GPUCulling.CPUToGPUThreshold`.
+- Audio DIs `AudioSpectrum` and `AudioOscilloscope` derive straight from `UNiagaraDataInterface`; each reads a `USoundSubmix`.
 
 ## Heterogeneous Volumes
 - Beta since 5.7. Directional cascade shadows, Beer Shadow Maps at Epic scalability.
@@ -51,3 +52,5 @@ description: "Niagara VFX performance and architecture in UE 5.9 - Effect Types 
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7
 - https://dev.epicgames.com/community/learning/knowledge-base/6mKa/niagara-data-channels-update-new-access-contexts-in-unreal-engine-5-7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/Niagara/UNiagaraDataInterfaceAudioSpectr-
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/Niagara/UNiagaraDataInterfaceAudioOscill-

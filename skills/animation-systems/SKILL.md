@@ -1,6 +1,6 @@
 ---
 name: animation-systems
-description: "Character animation runtime and tools in UE 5.9 - Animation Blueprint performance (Fast Path, URO, Budget Allocator), Motion Matching / Pose Search, Choosers, IK Retargeter, Control Rig physics, Unreal Animation Framework (UAF/AnimNext), Mutable, 5.9 GaiA and quad skeletal meshes. Load for \"animation blueprint\", \"AnimBP\", \"motion matching\", \"pose search\", \"chooser\", \"retarget\", \"IK Rig\", \"Control Rig\", \"UAF\", \"AnimNext\", \"anim budget\", \"URO\", \"Mutable\", \"anim performance\"."
+description: "Character animation runtime and tools in UE 5.9 - Animation Blueprint performance (Fast Path, URO, Budget Allocator), Motion Matching / Pose Search, Choosers, IK Retargeter, Control Rig physics, Unreal Animation Framework (UAF/AnimNext), Mutable, 5.9 GaiA and quad skeletal meshes. Load for \"animation blueprint\", \"AnimBP\", \"motion matching\", \"pose search\", \"chooser\", \"retarget\", \"IK Rig\", \"Control Rig\", \"UAF\", \"AnimNext\", \"anim budget\", \"URO\", \"Mutable\", \"anim performance\", \"AnimNotify\", \"branching point\", \"animation curves\", \"motion warping\"."
 ---
 
 # Animation systems (UE 5.9)
@@ -59,6 +59,11 @@ description: "Character animation runtime and tools in UE 5.9 - Animation Bluepr
 - 5.8: parallel updates for crowds, less game-thread work.
 - 5.9: LOD settings moved to Skeletal Mesh Object Make node. Anim Slot on Skeletal Mesh node deprecated.
 
+## Notifies, curves, warping (C++)
+- Frame-accurate native notify: set `bIsNativeBranchingPoint` on the `UAnimNotify`, override `BranchingPointNotify(FBranchingPointNotifyPayload&)`. Montage Tick Type Queued is async, not frame-accurate.
+- 5.8 deprecated `FSmartName`, `FSmartNameMapping`, `FSmartNameContainer`. Curves are keyed by plain `FName`.
+- 5.8 deprecated `EMotionWarpRotationType::OppositeFacing` / `OppositeDefault`. Use `URootMotionModifier_Warp::AdditionalRotationOffset` (180° yaw); old data auto-converts.
+
 ## References
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-optimization-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-budget-allocator-in-unreal-engine
@@ -71,3 +76,7 @@ description: "Character animation runtime and tools in UE 5.9 - Animation Bluepr
 - https://dev.epicgames.com/community/learning/knowledge-base/xBZp/unreal-engine-performance-tips-tricks-animation
 - https://dev.epicgames.com/community/learning/knowledge-base/nWWx/unreal-engine-unreal-animation-framework-uaf-faq
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ControlRig/UControlRig
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UAnimNotify?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/USkeleton?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/MotionWarping/URootMotionModifier_Warp?application_version=5.9

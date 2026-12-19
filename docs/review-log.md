@@ -338,3 +338,76 @@ Accepted (all 9):
 Rejected: none.
 
 REFERENCES.md regenerated. YAML check and `claude plugin validate .` pass.
+
+## Second third-party batch (v1.3.0)
+
+Source of leads: github.com/quodsoler/unreal-engine-skills (MIT, written for UE 5.8). Only facts were taken as leads. Every kept fact was re-verified against Epic sources for 5.9 and written fresh in our own words. No text was copied.
+
+Method (same as v1.2.0):
+- Mined 403 claims from that skill set across 11 topics (actors/framework/physics, AI/StateTree/Mass, animation/cameras/Mover, build/modules/editor, C++ core, data/save/streaming/Game Features, GAS/tags, networking, rendering/FX/audio/Sequencer, testing/debugging, UI/input). Each became one closed-book question.
+- Claude Opus 5.5 and GPT-6.3 Astra answered blind, with our skills hidden. Opus graders marked each answer correct, partial or wrong against the key (strict: the non-obvious part decides).
+- Candidates: claims where at least one model was partial or wrong. Claims both models got fully right were dropped as trivia.
+- Each candidate was checked with bsk against official Epic sources only: dev.epicgames.com docs, 5.8 and 5.9 release notes, C++ and Python API reference. Each 5.8 claim was also checked against 5.9. A local 5.9.0 install was used only to find names; source-only claims were dropped.
+- Partly confirmed claims were used only when the Epic-backed part was the part the models missed. The common case that failed this test: the API page lists the new name, but the deprecation (and its version) shows only in engine source.
+- Verified facts went into 17 existing skills. No cluster without a home reached 10 lines, so no new skill. New sections: `animation-systems` (notifies, curves, warping), `sequencer-cinematics` (Movie Render Queue/Graph scripting; cameras), `audio-systems` (subtitles, submix volume, analysis), `content-import-data-driven` (Game Features and modular gameplay). Unhomed C++ renames went to "C++ API breakers to remember" in `ue-release-overview`.
+
+Counts:
+- Tested: 403.
+- Both correct, dropped as trivia: 196. Candidates: 207.
+- Verified against Epic sources: 157 (72 confirmed, 85 partly confirmed).
+- Dropped as unverified: 47 (45 found only in engine source, 2 with no source found).
+- Contradicted: 3 (below). Two were replaced by the Epic-backed fact; one was dropped.
+- Verified but not added: 72 (the confirmed part was not the missed fact, already covered, or the models' answers matched Epic better than the key).
+- Added: 87 facts, 83 content lines (`extract_lines.py`: 1202 before, 1285 after).
+
+Contradictions found in the third-party claims:
+- GAS: says applications past the stack limit are silently rejected. The 5.9 `UGameplayEffect` API: at the limit an application still refreshes duration and context and fires `OverflowEffects`; it fails only with `bDenyOverflowApplication`. Added the Epic version.
+- Build: says `bUseAVX` maps to `MinCpuArchX64 = AVX2`. Epic's 5.9 Module Properties page describes both as AVX code generation; AVX2 would raise the minspec further. Added "use `MinCpuArchX64`" without the AVX2 value.
+- Build: says `BuildSettingsVersion`/`EngineIncludeOrderVersion.Unreal5_6` is still supported. In 5.9 source, 5.1 to 5.6 are unsupported and 5.7 is the deprecated one. No Epic page states it: dropped.
+
+Other key errors found (no Epic page either way, so not added):
+- Server-side `SetViewTarget` does replicate: 5.9 `APlayerCameraManager::AssignViewTarget` calls `ClientSetViewTarget` for remote controllers.
+- A Mass query that is never registered asserts in `AddRequirement` ("Modifying requirements before initialization"); it does not silently match nothing.
+- `PreDuplicate` is not deprecated; the 5.6 deprecation is on `AActor::PopulatePIEDuplicationSeed` (use `PreDuplicateFromRoot`).
+- A public override of a protected `FAnimInstanceProxy` virtual compiles; the claim said it does not.
+- `TEXT()` around the tag name in `UE_DEFINE_GAMEPLAY_TAG_COMMENT` compiles; only the comment argument breaks.
+- `OnGameFeatureActivating()` runs twice only if your context override calls `Super`.
+- `RELIABLE_BUFFER` is 512 in 5.9 source; the SUSPICIOUS tag (256) was wrong. The allocator SUSPICIOUS tag resolved the other way: the 5.8 notes enable MallocBinned3 by default on Windows (added).
+
+Epic pages that disagree with 5.9 source or each other (not cited for these facts): IWYU page ("disabled by default for games"), Plugins page (still lists `Developer` host type), Gameplay Modules page (old two-argument `IMPLEMENT_PRIMARY_GAME_MODULE`), Gameplay Cameras overview (three directors, the API has four), Asserts page vs `Build.h` on `ensure` in Test builds, `ElapsedProcessedTime` property doc vs `GetElapsedTime()` comment.
+
+Credit: leads from github.com/quodsoler/unreal-engine-skills (MIT). Facts re-verified against Epic docs and written fresh.
+
+Version 1.3.0. Skill count unchanged (32). REFERENCES.md regenerated. YAML check and `claude plugin validate .` pass (one existing warning: no plugin icon).
+
+## Astra v1.3.0 round 1
+
+Input: Astra review of v1.3.0 (2 high, 4 med, 3 low, `VERDICT: CHANGES NEEDED`). Each factual finding was checked with bsk against the cited Epic page.
+
+Accepted:
+- High, `ui-input-accessibility`: `GetRerouteTouchDelegate()` is listed under Protected on the UCommonGameViewportClient API page. Now points external callers to public `GetRerouteTouchRegistration()`.
+- High, `gameplay-abilities`: the overflow line overstated the refresh. `bDenyOverflowApplication` blocks duration/context refresh; `bClearStackOnOverflow` has EditCondition `bDenyOverflowApplication`; accepted stacks follow `StackDurationRefreshPolicy` (`RefreshOnSuccessfulApplication`, `NeverRefresh`, `ExtendDuration`). Rewrote and merged the generic stacking-options line into it (low finding). Source: UGameplayEffect and EGameplayEffectStackingDurationPolicy API pages.
+- Med, `sequencer-cinematics`: Python spellings now `soft_game_mode_override`, `add_layer_modifier`, `get_layer_modifiers`, `remove_layer_modifier` (Python API pages); `GetOverscannedResolution` labeled C++/BP.
+- Med, `ue-release-overview`: `Developer` host type replacement now names both `DeveloperTool` and `UncookedOnly` (EHostType API page).
+- Med, README and manifests: the "32 terse skills" count removed per MAINTAINING section 5 step 10. The v1.3.0 log line that called them count-free was corrected.
+- Med, `sequencer-cinematics`: view-target line rewritten from "Cameras in Unreal Engine": default `AActor::CalcCamera` returns the first CameraComponent's view when `bFindCameraComponentWhenViewTarget` is true, else actor location and rotation. Astra's "first active" detail was not added: the Epic page says "first CameraComponent" only.
+- Low, `animation-systems`: added triggers `AnimNotify`, `branching point`, `animation curves`, `motion warping`.
+- Low, `sequencer-cinematics`: removed the "overview page lists only three" remark.
+
+- Low, README skill-list summaries: first rejected under a narrower README rule, then accepted after the coordinator widened it. The one-liners of the 17 skills changed in v1.3.0 now match their content (no counts).
+
+Rejected: none.
+
+YAML check and `claude plugin validate .` pass.
+
+## Astra v1.3.0 round 2
+
+- 0 high, 1 med, 0 low. Accepted: `sequencer-cinematics` default `CalcCamera` fallback is `GetActorEyesViewPoint()` (Pawns return eye height and view rotation), not actor location and rotation. Source: APawn::GetActorEyesViewPoint API page. Fix applied; reference added.
+
+## Astra v1.3.0 round 3
+
+- 0 high, 1 med, 0 low. Accepted: `bDenyOverflowApplication` rejects only an application made at the stack limit; below the limit with `bClearStackOnOverflow` off, remaining stacks still apply (5.9 `FActiveGameplayEffectsContainer::HandleActiveGameplayEffectStackOverflow`, consistent with the UGameplayEffect API page). Line qualified.
+
+## Astra v1.3.0 round 4
+
+- 0 high, 1 med, 0 low. Accepted: per-request `bUseJustInTimeAsyncLoader` also needs `s.StreamableEnableJITAsyncLoading=1` (default 0); `s.StreamableEnableJITAsyncLoadingGlobally=1` is the alternative (5.9 `StreamableManager.cpp`, `FStreamableManager::RequestAsyncLoadInternal`). Line fixed.

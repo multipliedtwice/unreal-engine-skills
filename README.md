@@ -9,7 +9,7 @@ These skills fix exactly that, and nothing else:
 - **Only what models get wrong.** Every line was quizzed blind on Claude Opus 5.5 and GPT-6.3 Astra. If both already knew it, it was cut, unless it is a trap they still fall into in practice. No tutorials, no restated docs, no context wasted on things your agent already knows.
 - **Verified, not generated.** Every number, cvar, default and version claim is checked against Epic's docs or release notes and linked. Example: Epic's Python page still says 3.11.8; 5.9 actually ships Python 3.13.17.
 - **Production focus.** Budgets, traps and failure modes for Lumen, MegaLights, Nanite, Substrate, World Partition, PCG, MetaHumans, cloth, GAS, Iris, PSO hitches, cooking and shipping.
-- **Small and loaded on demand.** 32 terse skills; the agent pulls in only the one the task needs.
+- **Small and loaded on demand.** Terse skills; the agent pulls in only the one the task needs.
 
 Works in Claude Code, Codex, Gemini CLI and any agent that reads `SKILL.md` folders.
 
@@ -17,7 +17,7 @@ Start with `ue-release-overview`: it maps 5.9 feature maturity, toolchains, upgr
 
 ## Skills
 
-- `ue-release-overview`: 5.9 status, maturity map, SDKs, upgrade breakers, routing.
+- `ue-release-overview`: 5.9 status, maturity map, SDKs, upgrade breakers, C++ API renames, routing.
 - `editor-automation-mcp-python`: Unreal MCP, Unreal Assistant external agents, editor Python.
 - `nanite-geometry`: Nanite setup, WPO, tessellation, streaming, Nanite ray tracing.
 - `lumen-lighting`: Lumen budgets, Lumen Lite, HWRT/SWRT, content rules, exposure, fog and cloud budgets.
@@ -25,29 +25,29 @@ Start with `ue-release-overview`: it maps 5.9 feature maturity, toolchains, upgr
 - `substrate-materials`: Substrate GBuffer formats, authoring rules, permutations.
 - `shader-compilation-pso`: PSO precaching, bundled PSO caches, Advanced Shader Delivery.
 - `tsr-upscaling-post`: TSR, screen percentage, ghosting/flicker fixes, tone curve, exposure.
-- `world-partition-streaming`: World Partition, Data Layers, HLOD, FastGeo, streaming cvars.
-- `pcg-procedural`: PCG generation modes, GPU execution, runtime cost, debugging.
+- `world-partition-streaming`: World Partition, Data Layers, HLOD, FastGeo, streaming source priority, level instances in multiplayer, streaming cvars.
+- `pcg-procedural`: PCG generation modes, GPU execution, runtime cost, networked generation, API deprecations, debugging.
 - `landscape-terrain`: Landscape sizing, edit layers, Nanite landscape, RVT, Mesh Terrain.
 - `vegetation-foliage`: Nanite Foliage, Dynamic Wind, Procedural Vegetation Editor.
-- `animation-systems`: AnimBP performance, Budget Allocator, Motion Matching, retargeting, UAF.
+- `animation-systems`: AnimBP performance, Budget Allocator, Motion Matching, retargeting, UAF, native notifies, curve and motion-warping API changes.
 - `metahuman-characters`: MetaHuman LODs, grooms, required cvars, Crowds, Animator scripting, Live Link, Creator Python.
 - `chaos-cloth-physics`: Panel Cloth, destruction, networked physics, substepping, CVD.
-- `niagara-vfx`: Effect Types, stateless emitters, Data Channels, authoring rules, profiling.
-- `gameplay-framework-networking`: Iris, Mover vs CMC, StateTree, Mass, Common UI input.
-- `performance-profiling`: Insights, Trace, GPU Profiler 2.0, memory, budgets, scalability.
+- `niagara-vfx`: Effect Types, stateless emitters, Data Channels, authoring rules, audio data interfaces, profiling.
+- `gameplay-framework-networking`: Iris, push model and net conditions, Mover vs CMC, CMC movement bases, StateTree, Mass API, Common UI input.
+- `performance-profiling`: Insights, Trace and bookmarks, GPU Profiler 2.0, memory, budgets, scalability.
 - `cooking-packaging-zen`: Zen DDC and cooked output, incremental and multi-process cooks.
 - `source-control-team-workflow`: Perforce, OFPA submits, Virtual Assets, UGS, Horde, UBA, Lore.
-- `memory-asset-streaming`: texture and VT pools, hard/soft refs, async loading, Asset Manager, GC, LLM, OOM triage.
-- `procedural-material-authoring`: triplanar/local-aligned projection, Material Layers, permutations, noise cost, Custom node.
-- `gameplay-abilities`: GAS ownership and init, replication modes, attributes, effects, ability instancing, prediction, cues.
-- `ai-navigation`: WP navmesh builder, invokers, avoidance, StateTree vs BT, Smart Objects, perception.
-- `ui-input-accessibility`: UMG performance, Common UI, MVVM, Enhanced Input remapping, accessibility, localization.
-- `audio-systems`: MetaSounds, concurrency, voice budgets, stream caching, platform audio settings, WASAPI backend.
-- `shipping-platform-validation`: Shipping config, data validation, Gauntlet, crash reporting, GPU crash debugging, Turnkey, public cert info.
+- `memory-asset-streaming`: texture and VT pools, hard/soft refs, async and JIT loading, Asset Manager, GC, LLM, allocator, OOM triage.
+- `procedural-material-authoring`: triplanar/local-aligned projection, Material Layers, permutations, MID parameters, noise cost, Custom node.
+- `gameplay-abilities`: GAS ownership and init, replication modes, loose tag replication, attributes, effects and stacking overflow, ability instancing, prediction, cues.
+- `ai-navigation`: WP navmesh builder, invokers, avoidance, StateTree vs BT, Smart Objects, perception, AI API renames.
+- `ui-input-accessibility`: UMG performance, Common UI input config, MVVM, Enhanced Input remapping, key profiles and filtering, accessibility, localization.
+- `audio-systems`: MetaSounds, concurrency, voice budgets, stream caching, platform audio settings, WASAPI backend, subtitles, submix volume, Synesthesia.
+- `shipping-platform-validation`: Shipping config and Target.cs flags, data validation, CQTest, Gauntlet, crash reporting, GPU crash debugging, Turnkey, public cert info.
 - `garment-authoring`: CLO/Marvelous prep, sim vs render mesh, skin weight transfer and scripting, tethers, backstops, layered garments.
-- `sequencer-cinematics`: Level Sequence Python, binding IDs, time units, 5.9 time warp and marked frame ranges, camera cuts, playback state.
-- `statetree-mover`: StateTree execution contexts, component, Python asset editing; Mover backends, modes, effects, layered moves.
-- `content-import-data-driven`: Interchange FBX settings, reimport rules, composite DataTables, gameplay tag queries, save games.
+- `sequencer-cinematics`: Level Sequence Python, binding IDs, time units, 5.9 time warp and marked frame ranges, camera cuts, playback events, Movie Render Queue/Graph scripting, camera shakes, Gameplay Cameras.
+- `statetree-mover`: StateTree execution contexts, component, Python asset editing, 5.8 renames; Mover backends, modes, sim state, instanced modifiers.
+- `content-import-data-driven`: Interchange FBX settings, reimport rules, composite DataTables, Data Registries, gameplay tag queries, save games, Game Features and modular components.
 - `web-wasm-platform`: Web tiers, WasmTargetSettings, cross-origin isolation headers, deploy scripts, hosting limits.
 
 ## Install

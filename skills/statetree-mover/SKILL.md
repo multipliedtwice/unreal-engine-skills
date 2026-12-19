@@ -13,6 +13,9 @@ Status and Mover vs CMC choice: gameplay-framework-networking. StateTree vs Beha
 - Instance data from a weak context: `MakeStrongExecutionContext()`, then `GetInstanceDataPtr<T>()`.
 - Record transitions: construct `FStateTreeExecutionContext` with `EStateTreeRecordTransitions::Yes`; read `GetRecordedTransitions()`.
 - Custom schema filters: override `IsStructAllowed`, `IsClassAllowed` and `IsExternalItemAllowed` on `UStateTreeSchema`.
+- 5.8: compare conditions use `UE::StateTree::EComparisonOperator`, replacing AIModule `EGenericAICheck`.
+- 5.8 removed `STATETREE_POD_INSTANCEDATA`. Use `UE_STATETREE_CONSTRUCTED_TRIVIALLY_COPIED_NO_DESTRUCTOR_INSTANCEDATA` or `UE_STATETREE_ZEROED_TRIVIALLY_COPIED_NO_DESTRUCTOR_INSTANCEDATA`.
+- Selection behavior names: `TrySelectChildrenAtRandom`, `TrySelectChildrenAtRandomWeightedByUtility`. `TrySelectChildrenAtUniformRandom` / `TrySelectChildrenBasedOnRelativeUtility` are old names kept for serialization.
 
 ## StateTreeComponent
 - Manual start: `SetStartLogicAutomatically(false)` before BeginPlay, then call `StartLogic()`.
@@ -31,6 +34,12 @@ Status and Mover vs CMC choice: gameplay-framework-networking. StateTree vs Beha
 - 5.8+ `UBaseMovementMode::GenerateMove(const FMoverSimContext&, const FMoverTickStartData&, const FMoverTimeStep&, FProposedMove&)`: sim context is the new first parameter.
 - `GenerateMove` and `SimulationTick` are BlueprintNativeEvents: override `GenerateMove_Implementation` / `SimulationTick_Implementation`. `Activate` / `Deactivate` are plain virtuals.
 - `OnGenerateMove`, `OnSimulationTick`, `OnActivate`, `OnDeactivate` remain only as legacy virtuals.
+- `UMoverComponent` needs only a root `USceneComponent`: no capsule, primitive, skeletal mesh or ACharacter.
+- `QueueNextMode` applies on the next sim frame. `GetNextMovementModeName()` returns the queued mode (current if none).
+- `FMoverTimeStep::bIsResimulating` marks correction resims. `OnPostFinalize` fires after each finalized frame, game thread only.
+- `HasValidCachedState` / `HasValidCachedInputCmd` are deprecated: sync state and input cmd are always valid before simulation starts.
+- 5.8 deprecated floor/ground utility overloads with loose parameters: use the `FFloorCheckSettings` overloads.
+- 5.8: rollback blackboard lifetime `NextFrameOnly` renamed `ThroughNextFrame` (`ERollbackBlackboardLifetime`), same behavior.
 
 ## Mover effects and modifiers (5.9)
 - 5.9: instanced movement modifiers replace layered moves and struct modifiers (built-in and custom). Old types still work, get no new features.
@@ -67,3 +76,7 @@ Status and Mover vs CMC choice: gameplay-framework-networking. StateTree vs Beha
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/Mover/ULayeredMoveLogic
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/Mover/FLayeredMoveInstancedData
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/upgrade-to-mover-plugin-5-9-in-unreal-engine
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/StateTreeModule/FStateTreeCompareIntCondition
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/StateTreeModule/EStateTreeStateSelectionBehavior
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/comparing-mover-and-character-movement-component-in-unreal-engine?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/Mover/FMoverTimeStep?application_version=5.9

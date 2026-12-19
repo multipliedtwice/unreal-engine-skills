@@ -18,6 +18,9 @@ description: "UI, input, accessibility and localization in UE 5.9 - UMG performa
 - 5.9 (Beta): activatable widgets switch active Enhanced Input modes as they open and close.
 - 5.9: player controller can keep receiving input in menu mode; Blueprints can read why a widget got focus.
 - 5.9: optional dedicated gamepad input thread, off by default.
+- Override `GetDesiredInputConfig()` on activatable widgets. Do not mix with `SetIgnoreMoveInput` / mouse-capture calls: they override each other.
+- Touch rerouting: public `UCommonGameViewportClient::GetRerouteTouchRegistration()`. `GetRerouteTouchDelegate()` is protected (subclasses only). `OnRerouteTouchInput()` is deprecated.
+- `UUserWidget::bAutomaticallyRegisterInputOnConstruction` registers the widget's input component on construction.
 
 ## UMG Viewmodel (MVVM)
 - FieldNotify getter functions convert formats without extra variables.
@@ -25,6 +28,9 @@ description: "UI, input, accessibility and localization in UE 5.9 - UMG performa
 - Viewmodels are created between PreConstruct and Construct, or assigned in Create Widget.
 - 5.9 (Experimental): parent-class viewmodels are inherited by child Widget Blueprints. Unrelated widgets can share one context.
 - 5.9: in-world widget components output depth and velocity, so they composite with the scene.
+- `CustomFieldNotify` is a UCLASS specifier, not meta.
+- BP: `Broadcast Field Value Changed` node is deprecated: use the regular property setter node.
+- Slate attributes: `Set<Name>(TAttribute)` plus `Get<Name>Attribute()` returning `TSlateAttributeRef` (e.g. `SCheckBox`).
 
 ## Enhanced Input
 - Use mutually exclusive contexts to avoid collisions (vehicle vs on-foot).
@@ -34,6 +40,14 @@ description: "UI, input, accessibility and localization in UE 5.9 - UMG performa
 - `Save Settings` writes the SaveGame slot `EnhancedInputUserSettings`.
 - `InputMappingContext.mappings` is deprecated: use `default_key_mappings` (`InputMappingContextMappingData`).
 - Combo trigger (`UInputTriggerCombo`) deprecated in 5.8: unreliable, can corrupt mapping contexts in the editor.
+- Legacy FName `BindAction` / `BindAxis` on `UEnhancedInputComponent` are gone (5.7). Opt back in: `ENHANCED_INPUT_ALLOW_LEGACY_BINDING` in Build.cs.
+- `bEnableDynamicComponentInputBinding` is deprecated (always true). Speech Mappings deprecated in 5.7.
+- Legacy `InputYawScale` / pitch / roll scales are deprecated: scale per axis with `UInputModifierScalar`.
+- Key profiles use `FString` ids: `SetActiveKeyProfile(FString)`, `SupportedKeyProfileIds`, `FMapPlayerKeyArgs::ProfileIdString` (`ProfileId` deprecated).
+- Chords auto-add `UInputTriggerChordBlocker` to block masked mappings. Do not add it by hand.
+- `EDeadZoneType`: `Axial`, `Radial`, `UnscaledRadial`.
+- Input mode filtering: enable `bEnableInputModeFiltering`; per IMC `UseProjectDefaultQuery` (default), `UseCustomQuery`, `DoNotFilter`.
+- Per-platform input data: `UEnhancedInputPlatformSettings::GetInputData()` / `ForEachInputData()`.
 
 ## Accessibility
 - Screen reader support: Windows third-party readers and VoiceOver on iOS.
@@ -78,3 +92,23 @@ description: "UI, input, accessibility and localization in UE 5.9 - UMG performa
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/CommonUI/UCommonActivatableWidget/BP_GetDesiredFocusTarget
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/InputMappingContext?application_version=5.9
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/CommonUI/UCommonActivatableWidget/GetDesiredInputConfig
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/input-fundamentals-for-commonui-in-unreal-engine?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/CommonUI/UCommonGameViewportClient
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/UMG/UUserWidget
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/UMG/UWidget
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/ModelViewViewModel/UMVVMViewModelBase
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Slate/SCheckBox
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UEnhancedInputComponent
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UInputSettings
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/APlayerController/SetDeprecatedInputYawScale
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UInputModifierScalar
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UEnhancedInputUserSettings
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/FMapPlayerKeyArgs
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UPlayerMappableKeySettings
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/InputTriggerChordBlocker?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/DeadZoneType?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/MappingContextInputModeFilterOptions?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UEnhancedInputDeveloperSettings
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UEnhancedInputPlatformSettings

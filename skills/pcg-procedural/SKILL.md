@@ -32,6 +32,7 @@ description: "Procedural Content Generation (PCG) framework in UE 5.9 - generati
 - RVT sampling at runtime: `pcg.VirtualTexturePriming.Enable` primes VT before sampling.
 - Componentless primitives: PCG FastGeo Interop plugin + `pcg.RuntimeGeneration.ISM.ComponentlessPrimitives 1`.
 - Known (Epic staff, 5.8): GPU runtime-generated PCG fully regenerates after resolution changes; GPU resources are transient.
+- `GenerateLocal` is not replicated. Networked generation: `Generate(bForce)` (NetMulticast, reliable).
 
 ## GPU execution
 - Custom HLSL node: kernels Point Processor / Point Generator / Custom. Source editor via Window > HLSL Source Editor.
@@ -45,6 +46,8 @@ description: "Procedural Content Generation (PCG) framework in UE 5.9 - generati
 
 ## Attributes (non-obvious)
 - `$` = static attribute. Swizzle `$Position.ZYX`. Domains: `@Points`, `@ControlPoints`, `@Vertices`, `@Elements`.
+- `ToPointData()` is deprecated: use the `...WithContext` variants, preferably `ToBasePointDataWithContext`.
+- Geometry Script `ApplyPerlinNoiseToMesh` is 5.6-compatibility only (squared frequency): use `ApplyPerlinNoiseToMesh2`.
 
 ## Custom Blueprint elements (5.7+)
 - Old PCG Blueprint Elements deprecated in 5.7. Read via PCG Base Point Data; create PCG Point Array Data.
@@ -72,3 +75,7 @@ description: "Procedural Content Generation (PCG) framework in UE 5.9 - generati
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7
 - https://dev.epicgames.com/community/learning/knowledge-base/l574/unreal-engine-pcg-blueprint-elements-in-5-7
 - https://forums.unrealengine.com/t/5-8-runtime-generated-pcg-fully-regenerates-on-any-resolution-change-after-a-level-travel/2743126
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/PCG/UPCGComponent/GenerateLocal
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/PCG/UPCGComponent/Generate
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/PCGSpatialData?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/GeometryScript_MeshDeformers?application_version=5.9

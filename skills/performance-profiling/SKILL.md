@@ -11,6 +11,7 @@ description: "Profiling and frame budgets in UE 5.9 - Unreal Insights and Trace 
 - Named events add overhead. Find the hotspot with them, then re-measure without.
 - Launch: `-trace=default -tracehost=<ip>` or `-tracefile=<path>`. Live console: `Trace.Send <host> [channels]`, `Trace.File [file] [channels]`, `Trace.Start [channels]`.
 - Asset Loading Insights works only for pak/IoStore runtime loads.
+- `TRACE_BOOKMARK` lives in `ProfilingDebugging/MiscTrace.h`.
 
 ## GPU profiling
 - 5.6 GPU Profiler 2.0: Stats, ProfileGPU and Insights share one timestamp stream. Async queue visible.
@@ -60,3 +61,4 @@ description: "Profiling and frame budgets in UE 5.9 - Unreal Insights and Trace 
 - https://dev.epicgames.com/community/learning/tutorials/XYBJ/unreal-engine-fortnite-find-every-byte-part-3-tuning-untracked-memory
 - https://gpuopen.com/learn/unreal-engine-performance-guide/
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-reference-in-unreal-engine-5
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/developer-guide-to-tracing-in-unreal-engine?application_version=5.9

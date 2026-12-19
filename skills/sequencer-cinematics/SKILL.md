@@ -1,11 +1,11 @@
 ---
 name: sequencer-cinematics
-description: "Sequencer and cinematics scripting in UE 5.9 - Level Sequence Python API (binding proxies, binding IDs, spawnable/possessable conversion), time units (display rate vs tick resolution vs seconds), 5.9 time-warp play rate, easing, marked frame ranges, camera cut blending, visibility track, completion mode override, C++ shared playback state. Load for \"Sequencer\", \"Level Sequence\", \"cinematic\", \"MovieScene\", \"sequencer python\", \"binding proxy\", \"spawnable\", \"possessable\", \"camera cut\", \"marked frame\", \"play rate\", \"time warp\", \"ease in\", \"keep state\", \"FSharedPlaybackState\"."
+description: "Sequencer and cinematics scripting in UE 5.9 - Level Sequence Python API (binding proxies, binding IDs, spawnable/possessable conversion), time units (display rate vs tick resolution vs seconds), 5.9 time-warp play rate, easing, marked frame ranges, camera cut blending, visibility track, completion mode override, C++ shared playback state, Movie Render Queue/Graph job scripting, camera shakes and camera animations, Gameplay Cameras directors. Load for \"Sequencer\", \"Level Sequence\", \"cinematic\", \"MovieScene\", \"sequencer python\", \"binding proxy\", \"spawnable\", \"possessable\", \"camera cut\", \"marked frame\", \"play rate\", \"time warp\", \"ease in\", \"keep state\", \"FSharedPlaybackState\", \"Movie Render Queue\", \"MRQ\", \"Movie Render Graph\", \"camera shake\", \"camera animation\", \"Gameplay Cameras\"."
 ---
 
 # Sequencer and cinematics scripting (UE 5.9)
 
-Movie Render Queue, compositing and Take Recorder are not covered. MetaHuman performance export: metahuman-characters.
+Compositing and Take Recorder are not covered. MetaHuman performance export: metahuman-characters.
 
 ## Bindings (Python)
 - Add tracks on the `MovieSceneBindingProxy`: `MovieSceneBindingExtensions.add_track(binding, track_type)`.
@@ -42,6 +42,20 @@ Movie Render Queue, compositing and Take Recorder are not covered. MetaHuman per
 - Force end state regardless of section settings: `UMovieSceneSequencePlayer::SetCompletionModeOverride(EMovieSceneCompletionModeOverride::ForceKeepState)` (or `ForceRestoreState`, which works only if set before the sequence starts playing).
 - `IMovieScenePlayer::FindSharedPlaybackState()` returns null when none exists. `GetSharedPlaybackState()` asserts if none.
 - Code with no player: `MovieSceneHelpers::CreateTransientSharedPlaybackState(WorldContext, Sequence)` (`MovieSceneCommonHelpers.h`).
+- `OnFinished` fires only on a natural end, never on `Stop`. Stops fire `OnStop`.
+- Event track endpoints fire in the editor (no PIE/SIE) only with Call In Editor set.
+
+## Movie Render Queue / Graph scripting
+- `MoviePipelineExecutorJob.set_graph_preset` switches the job to graph config; `set_configuration` switches it back to a preset. Check `is_using_graph_configuration()`.
+- Python: `game_mode_override` deprecated, use `soft_game_mode_override`. C++/BP: `GetEffectiveOutputResolution` deprecated, use `GetOverscannedResolution`.
+- Render layer `add_modifier` / `get_modifiers` / `remove_modifier` deprecated: use `add_layer_modifier` / `get_layer_modifiers` / `remove_layer_modifier`.
+
+## Cameras (shakes, camera animations, Gameplay Cameras)
+- `ULegacyCameraShake` lives in the EngineCameras plugin: `#include "Shakes/LegacyCameraShake.h"`.
+- `UDefaultCameraShakeBase` comes with a Perlin noise root pattern. Plain `UCameraShakeBase` needs `RootShakePattern` set.
+- Camera animation sequences: `UEngineCamerasSubsystem::PlayCameraAnimation(PC, Sequence, FCameraAnimationParams)` returns an `FCameraAnimationHandle`.
+- Default `AActor::CalcCamera` returns the view of the actor's first CameraComponent when `bFindCameraComponentWhenViewTarget` is true; otherwise `GetActorEyesViewPoint()` (Pawns: eye height and view rotation, not actor transform).
+- Gameplay Cameras directors (5.9 API): Blueprint, Single, StateTree and `UPriorityQueueCameraDirector`.
 
 ## References
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/MovieSceneBindingExtensions?application_version=5.9
@@ -67,3 +81,17 @@ Movie Render Queue, compositing and Take Recorder are not covered. MetaHuman per
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/MovieScene/FMovieSceneMarkedFrame
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/MovieScene/IMovieScenePlayer
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/MovieScene/MovieSceneHelpers
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/MovieSceneSequencePlayer?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/cinematic-event-track-in-unreal-engine?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/MoviePipelineExecutorJob?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/MoviePipelineGameOverrideSetting?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/MovieRenderPipelineCore/UMoviePipelineBlueprintLibrary
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/MovieGraphRenderLayer?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EngineCameras/ULegacyCameraShake?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/DefaultCameraShakeBase?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/camera-shakes-in-unreal-engine?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EngineCameras/UEngineCamerasSubsystem?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayCameras/UCameraDirector?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayCameras/UPriorityQueueCameraDirector?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/cameras-in-unreal-engine?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/APawn/GetActorEyesViewPoint

@@ -46,6 +46,7 @@ Nanite page streaming lives in nanite-geometry.
 ## Async loading and Asset Manager
 - Asset Registry queries plus loading the results during cook ensure those assets get cooked.
 - Runtime bundles: override `UpdateAssetBundleData` or call `AddDynamicAsset`.
+- 5.8 JIT async loading for streamable handles is opt-in: `UE_ENABLE_STREAMABLE_JIT_ASYNC_LOADING=1`, plus either `s.StreamableEnableJITAsyncLoading=1` with per-request `bUseJustInTimeAsyncLoader=true`, or `s.StreamableEnableJITAsyncLoadingGlobally=1`. Both cvars default 0: the per-request flag alone does nothing.
 
 ## Garbage collection
 - `log LogGarbage Verbose` prints phase times. `obj gc` forces a collection.
@@ -73,6 +74,7 @@ Nanite page streaming lives in nanite-geometry.
 - Engineering workflow (not from Epic docs): record usable RAM/VRAM (or unified) budget per target.
 - Capture worst transitions: traversal, fast travel, respawn, cinematics. Peaks include old+new residency overlap, temp allocations, delayed purge.
 - Memory Insights: query with timestamps A and B; group by LLM tag or callstack to read the B - A delta.
+- Windows default allocator is MallocBinned3 since 5.8 (was Binned2).
 
 ## OOM triage
 1. Read the crash log for the allocating tag and the platform's real free memory.
@@ -99,3 +101,4 @@ Nanite page streaming lives in nanite-geometry.
 - https://dev.epicgames.com/community/learning/tutorials/qpll/unreal-engine-level-streaming-hitching-guide
 - https://dev.epicgames.com/community/learning/tutorials/opWW/unreal-engine-profiling-game-memory-and-performance
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/memory-insights-in-unreal-engine
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes

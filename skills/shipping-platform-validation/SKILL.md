@@ -11,6 +11,8 @@ Cook, DDC, chunks and deterministic patches: cooking-packaging-zen. PSO caches: 
 ## Build configurations and Target.cs
 - LLM is compiled out of Test and Shipping (see memory-asset-streaming for the Test override).
 - Check `bBuildDeveloperTools`, `bWithPerfCounters`, `bForceEnableExceptions` in your Shipping target.
+- Logging is off in Test as well as Shipping: `bUseLoggingInShipping` covers both.
+- `bUseAVX` is obsolete: set `MinCpuArchX64` instead. Raising it changes PC minspec: crash on CPUs without AVX.
 
 ## Data Validation (CI gate)
 - Only C++ rules run by default. Blueprint validators auto-discover at startup (Fortnite disables this); Python ones must call `UEditorValidatorSubsystem::AddValidator`.
@@ -18,6 +20,7 @@ Cook, DDC, chunks and deterministic patches: cooking-packaging-zen. PSO caches: 
 
 ## Automation tests
 - Frameworks: Automation Spec (BDD), CQTest (async, fixtures), Functional Testing (level tests in BP).
+- CQTest asserts return `[[nodiscard]] bool` and keep running. Stop the test with `ASSERT_THAT(IsTrue(x))`.
 
 ## Gauntlet
 - Utilities parse logs, crashes and Saved data from devices.
@@ -56,3 +59,5 @@ Cook, DDC, chunks and deterministic patches: cooking-packaging-zen. PSO caches: 
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/automating-platform-and-sdk-management-with-unreal-turnkey
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/consoles-development-in-unreal-engine
 - https://dev.epicgames.com/community/learning/knowledge-base/B9xk/getting-started-with-console-development-for-unreal-engine-and-epic-online-services
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/module-properties-in-unreal-engine?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/cqtest-test-framework-for-unreal-engine?application_version=5.9

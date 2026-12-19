@@ -33,6 +33,9 @@ description: "Gameplay framework and multiplayer in UE 5.9 - Iris replication (e
 - Push model: `MARK_PROPERTY_DIRTY_FROM_NAME(AMyActor, MyProperty, this)`. All-push actors with nothing dirty are still visited unless `net.PushModelSkipUndirtiedReplication`.
 - Registered subobject list has no RepKeys. Pair it with push model.
 - Join-time bandwidth saturation: defaults `ConfiguredInternetSpeed`, `ConfiguredLanSpeed`, `MaxClientRate`, `MaxInternetClientRate` = 100,000 B/s. Raise within target platform limits.
+- Target.cs `bWithPushModel` is always on in editor builds only. `net.IsPushModelEnabled` defaults to false.
+- `COND_Dynamic` replicates always until overridden at runtime.
+- Group conditions: `AddReplicatedSubObject(Obj, COND_NetGroup)`, `FNetConditionGroupManager::RegisterSubObjectInGroup`, `PlayerController->IncludeInNetConditionGroup(Group)`.
 
 ## Mover vs CMC
 - 5.8: optional Iris replication in Network Prediction; adaptive time dilation cuts client predict-ahead.
@@ -42,6 +45,7 @@ description: "Gameplay framework and multiplayer in UE 5.9 - Iris replication (e
 - Migration (Epic, UEFN physics character): keep ACharacter, add MoverComponent; a `CMC_WithMover` stand-in answers CMC API queries from Mover state.
 - Mover needs no ACharacter or Pawn. GAS works on any actor. CMC-based abilities (Character Jump) and some anim nodes (slope warping) need replacements.
 - Decision: Mover is "yet untested" (Epic). Pick Mover only for rollback, networked physics or non-capsule movement.
+- 5.8 CMC: `FMovementBaseInterfaceData` replaces `UPrimitiveComponent` movement bases (`ACharacter::GetMovementBaseObject`, `GetMovementBaseInterfaceData`). CMC subclasses and correction overrides need fixing up.
 
 ## StateTree
 - C++/Python API details (execution contexts, component, asset editing) and Mover API: statetree-mover.
@@ -55,6 +59,12 @@ description: "Gameplay framework and multiplayer in UE 5.9 - Iris replication (e
 - 5.9 Mass Characters: per client, most significant characters replicate as full Pawns; rest as Mass entities with instanced skeletal meshes.
 - Mass Characters cvars can be driven from scalability. Setup via Game Feature action.
 - 5.9: layered animation and blend spaces on instanced skinned meshes for Mass.
+- Modules: MassEntity and MassCore are engine runtime modules (`Runtime/Mass/MassCore`); MassGameplay stays a plugin.
+- 5.9 headers: `Mass/EntityHandle.h`, `Mass/EntityElementTypes.h`, `Mass/ExternalSubsystemTraits.h`, `Mass/EntityFragments.h` (`FTransformFragment`), all in MassCore.
+- Observers: set `ObservedTypes` (array) and `ObservedOperations` (`EMassObservedOperationFlags`) in the constructor.
+- Parallel queries: `FMassEntityQuery::EParallelExecutionFlags` = `Default`, `Force`, `AutoBalance`.
+- 5.8 commands: `FMassCommandAddElements<T...>` / `FMassCommandRemoveElements<T...>` move any mix of fragments, tags and sparse elements at once.
+- 5.8: `GetOrSpawnActorFromTemplate` renamed `GetOrRequestSpawnActorFromTemplate`: it requests a spawn, not a synchronous one.
 
 ## Input and UI
 - 5.8: one asset set for Enhanced Input + Common UI; Input Debugger.
@@ -83,3 +93,16 @@ description: "Gameplay framework and multiplayer in UE 5.9 - Iris replication (e
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/replicating-uobjects-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-network-dormancy-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/AActor
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/MassEntity/FMassEntityQuery
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/MassCore/FTransformFragment
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/MassCore/FMassEntityHandle
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/MassCore/TMassExternalSubsystemTraits
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/MassEntity/UMassObserverProcessor
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/MassEntity/FMassEntityQuery/EParallelExecutionFlags
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/MassRepresentation/UMassRepresentationSubsystem
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-build-tool-target-reference?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/console-commands-for-network-debugging-in-unreal-engine?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/NetCore/FNetConditionGroupManager
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/ACharacter
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UCharacterMovementComponent

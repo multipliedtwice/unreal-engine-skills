@@ -20,6 +20,8 @@ PSO and shader compile cost: shader-compilation-pso.
 ## Parameters, instances, permutations
 - MIC scalar/vector/texture edits need no recompile. Static parameters and base property overrides make new permutations. MID: runtime changes from BP/C++.
 - Material Analyzer lists base property overrides, static switches and static component masks per instance.
+- MID double vectors: `SetDoubleVectorParameterValue`. `SetVectorParameterValue` FVector overloads are FLinearColor conveniences.
+- Enable Exec Wire (`bEnableExecWire`) deprecated in 5.8; 5.9 hides it in the material editor.
 
 ## Noise (Noise node, approximate cost per level)
 - Cheapest: Fast Gradient (3D Texture) about 16 instructions, 1 lookup; bad for bumps, tiles every 16.
@@ -42,3 +44,4 @@ PSO and shader compile cost: shader-compilation-pso.
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/custom-material-expressions-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-layered-materials-in-unreal-engine
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UMaterialInstanceDynamic

@@ -32,16 +32,20 @@ GAS on AI pawns: gameplay-abilities (give bots a PlayerState).
 - 5.9: new StateTree graph view.
 - Behavior Trees are event-driven. Use conditional Decorators with Observer Aborts, not conditional tasks.
 - BT: prefer Simple Parallel. Full parallel breaks event-driven optimizations.
+- `UBehaviorTreeComponent::RequestExecution(Decorator)` is replaced by `RequestBranchEvaluation`.
+- Random navigable point in BP: `K2_GetRandomLocationInNavigableRadius`. `K2_GetRandomPointInNavigableRadius` is deprecated.
 
 ## Smart Objects
 - Smart Object Definition holds filter tags, activity tags and default Behavior Definitions.
 - Flow: `FindSmartObjects` on the subsystem, claim a slot, check the claim handle, use, release.
 - Smart Objects in a loaded Persistent Collection stay active even when their component streams out.
 - The collection controls lifetime only, not whether the system uses the object.
+- `SetSmartObjectEnabled` / `...ForReason` are deprecated (Blueprint pure). Use `K2_SetSmartObjectEnabled` / `K2_SetSmartObjectEnabledForReason`.
 
 ## AI Perception
 - Max Age forgets actors only with Project Settings > Engine > AI System > Forget Stale Actors on. Clear stale targets yourself.
 - Damage sense reacts to Any/Point/Radial Damage events via `AISense_Damage`.
+- 5.6: `UAIPerceptionComponent::RefreshStimulus` replaced by `ConditionallyStoreSuccessfulStimulus(StimulusStore, NewStimulus)`.
 
 ## Debugging
 - Path failures: check the Gameplay Debugger navmesh display (Numpad 0) first.
@@ -58,3 +62,8 @@ GAS on AI pawns: gameplay-abilities (give bots a PlayerState).
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-debugging-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/SmartObjectsModule/USmartObjectComponent
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-6-release-notes
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/AIModule/UAIPerceptionComponent
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/AIModule/UBehaviorTreeComponent/RequestExecution
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/NavigationSystem/UNavigationSystemV1

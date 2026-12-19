@@ -51,6 +51,11 @@ description: "Entry point for Unreal Engine 5.9 work - release status, feature m
 - 5.6: `AGameModeBase::DispatchPostLogin` deprecated; override `OnPostLogin`.
 - 5.5: busy-wait APIs replaced by oversubscription (fixes common deadlocks).
 - `UTickableWorldSubsystem` subclasses must call `Super::Initialize` / `Deinitialize`, or ticking never starts or stops.
+- 5.6: `HideAssetPicker` meta renamed `HidePinAssetPicker`.
+- Thread-safe refcount base: `FRefCountedObject`. `FThreadSafeRefCountedObject` is now an empty subclass.
+- `FHitResult` has no `Actor` member: use `GetActor()` or `HitObjectHandle`.
+- `UCheatManager::DebugCameraControllerRef` is deprecated: use `FDebugCameraManager`.
+- Module host type `Developer` is deprecated (ambiguous). Pick `DeveloperTool` (targets with `bBuildDeveloperTools`) or `UncookedOnly` (uncooked only).
 
 ## New platform targets
 - Web (Experimental): WebAssembly + WebGPU; mobile deferred (desktop) and mobile forward tiers. No Nanite, VSM or HWRT.
@@ -99,3 +104,8 @@ description: "Entry point for Unreal Engine 5.9 work - release status, feature m
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/FVisualLogger?application_version=5.8
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UTickableWorldSubsystem
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-5-release-notes
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/FRefCountedObject?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/FThreadSafeRefCountedObject?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/FHitResult
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UCheatManager
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Projects/EHostType__Type

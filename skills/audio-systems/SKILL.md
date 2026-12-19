@@ -1,6 +1,6 @@
 ---
 name: audio-systems
-description: "Audio in UE 5.9 - MetaSounds, sound concurrency and voice limits, attenuation and occlusion cost, stream caching and audio memory, platform audio and compression overrides, Audio Gameplay Volumes, Audio Insights, Windows WASAPI backend. Load for \"audio\", \"sound\", \"MetaSound\", \"Sound Cue\", \"sound concurrency\", \"voice limit\", \"attenuation\", \"audio occlusion\", \"stream caching\", \"audio memory\", \"Audio Gameplay Volume\", \"Audio Insights\", \"WASAPI\"."
+description: "Audio in UE 5.9 - MetaSounds, sound concurrency and voice limits, attenuation and occlusion cost, stream caching and audio memory, platform audio and compression overrides, Audio Gameplay Volumes, Audio Insights, Windows WASAPI backend. Load for \"audio\", \"sound\", \"MetaSound\", \"Sound Cue\", \"sound concurrency\", \"voice limit\", \"attenuation\", \"audio occlusion\", \"stream caching\", \"audio memory\", \"Audio Gameplay Volume\", \"Audio Insights\", \"WASAPI\", \"subtitles\", \"submix volume\"."
 ---
 
 # Audio Systems (UE 5.9)
@@ -45,6 +45,11 @@ description: "Audio in UE 5.9 - MetaSounds, sound concurrency and voice limits, 
 - Traces standalone Windows builds and networked console builds via Unreal Insights.
 - Custom Audio Insights plugins: template under `Engine/Plugins/AudioInsights/Templates/`.
 
+## Subtitles, submix volume, analysis
+- 5.8: `QueueSingleSubtitle` replaces deprecated `QueueSubtitle`. `QueueSubtitlesFromAsset` queues a whole asset with timing offsets.
+- Runtime submix gain: `USoundSubmix::SetSubmixOutputVolume(WorldContext, Gain)` (linear, multiplies `OutputVolume`).
+- Audio Synesthesia NRT analyzers run in the editor; results are stored in the asset and read at runtime.
+
 ## References
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-the-next-generation-sound-sources-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-concurrency-reference-guide
@@ -56,3 +61,5 @@ description: "Audio in UE 5.9 - MetaSounds, sound concurrency and voice limits, 
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/VirtualizationMode
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-6-release-notes
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/SoundSubmix?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-synesthesia-in-unreal-engine?application_version=5.9

@@ -23,6 +23,8 @@ Plugin: Gameplay Abilities. General replication and Iris: gameplay-framework-net
 - Minimal: even the owner gets minimal GE info. Rarely useful.
 - Full only when other players must see remaining durations. Profile the cost.
 - Tag counts are internal source counts. Game code checks presence only. Simulated proxies lack counts unless Full.
+- Loose tag replication (`EGameplayTagReplicationState`): `None`, `SimulatedTagOnly`, `TagOnly`, `CountToOwner`, `TagAndCountToAll`.
+- Tag net indices: `FastReplication` needs identical tag lists on client and server. `bDynamicReplication` builds indices per connection instead.
 
 ## Attributes
 - Sets created in the constructor are the archetype. Bind delegates in `PostInitializeComponents` or `BeginPlay`.
@@ -40,6 +42,7 @@ Plugin: Gameplay Abilities. General replication and Iris: gameplay-framework-net
 - Duration: Instant, Infinite or Has Duration. Periodic effects are both added and executed.
 - GE behavior lives in GE Components (native-only). One component instance per GE, shared by all applications.
 - GE Context does not keep objects alive. Use `TWeakObjectPtr` for context pointers.
+- 5.8: `FActiveGameplayEffectHandle(int32)` deprecated; the global handle map is gone. Use `GenerateNewHandle(ASC)` or `GetInstantExecutedHandle()`.
 
 ## Abilities
 - Activate via `TryActivateAbility` (runs `CanActivateAbility` then `CallActivateAbility`).
@@ -62,7 +65,8 @@ Plugin: Gameplay Abilities. General replication and Iris: gameplay-framework-net
 - NPC interaction goes through a locally owned actor plus a replicated ability or server RPC.
 
 ## Lifecycle, stacking, cancellation
-- Stacking options: threshold build-up, capped stack count, refresh or append duration, independent instances. Define overflow.
+- Stack overflow fires `OverflowEffects`. `bDenyOverflowApplication` rejects an application made at the stack limit (no duration/context refresh); below the limit with `bClearStackOnOverflow` off, the remaining stacks still apply. `bClearStackOnOverflow` clears only together with deny.
+- Accepted stacks follow `StackDurationRefreshPolicy`: `RefreshOnSuccessfulApplication`, `NeverRefresh`, `ExtendDuration` (adds the new spec's duration).
 - Ability tags: Activation Owned/Required/Blocked Tags, Cancel/Block Abilities With Tag.
 - Pawn-granted abilities must be revoked on unpossess or death. ASC on PlayerState keeps them otherwise (Lyra Pawn Extension Component).
 - Test: server-rejected activation, cancel mid-task, respawn with a new avatar.
@@ -87,3 +91,9 @@ Plugin: Gameplay Abilities. General replication and Iris: gameplay-framework-net
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-component-and-gameplay-attributes-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UGameplayAbility/SetAssetTags
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-5-release-notes
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/EGameplayTagReplicationState?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/GameplayTags/UGameplayTagsSettings?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/FActiveGameplayEffectHandle?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UGameplayEffect?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/EGameplayEffectStackingDurationP-?application_version=5.9

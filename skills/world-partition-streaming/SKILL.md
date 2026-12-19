@@ -27,12 +27,14 @@ description: "Open-world layout and streaming in UE 5.9 - World Partition Runtim
 - Dedicated server: `wp.Runtime.EnableServerStreaming`, `wp.Runtime.EnableServerStreamingOut`, `wp.Runtime.ServerDisallowStreamingOutDataLayers` (DefaultEngine.ini).
 - Static lighting in WP: Allow Static Lighting + `r.AllowStaticLightingInWorldPartitionMaps=1`; bake with the WP Static Lighting builder.
 - Physics actors falling through unloaded cells: gate activation on an `FWorldPartitionStreamingQuerySource` + `IsStreamingCompleted` check. Example: `UMassRepresentationSubsystem::IsCollisionLoaded`.
+- `LoadLevelInstance` in multiplayer: pass `OptionalLevelNameOverride` so server and client load the level under the same name.
 
 ## Streaming sources
 - `wp.Runtime.PlayerController.ForceUsingCameraAsStreamingSource 1` for camera-driven games.
 - Cell priority per partition; source priority per source. Separate settings.
 - `wp.Runtime.MaxLoadingStreamingCells` default 4.
 - Streaming source component `target_hlod_layer(s)` deprecated: use `TargetGrids`.
+- `EStreamingSourcePriority`: Highest 0, High 64, Normal 128 (= Default), Low 192, Lowest 255.
 
 ## Data Layers
 - Each unique Runtime Data Layer combination on actors in a cell = its own streaming level. Many layers on shared actors multiply levels.
@@ -98,3 +100,5 @@ description: "Open-world layout and streaming in UE 5.9 - World Partition Runtim
 - https://dev.epicgames.com/community/learning/knowledge-base/4yOE/unreal-engine-world-partition-how-to-handle-actors-falling-through-the-world
 - https://dev.epicgames.com/community/learning/knowledge-base/r6wl/unreal-engine-world-building-guide
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/WorldPartitionStreamingSourceComponent?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/StreamingSourcePriority?application_version=5.9
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/ULevelStreamingDynamic/LoadLevelInstance
