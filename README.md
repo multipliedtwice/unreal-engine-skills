@@ -1,6 +1,6 @@
 # Unreal Engine skills (UE 5.9)
 
-[![skills.sh](https://skills.sh/b/multipliedtwice/unreal-engine-skills)](https://skills.sh/multipliedtwice/unreal-engine-skills)
+[![Release](https://img.shields.io/github/v/release/multipliedtwice/unreal-engine-skills)](https://github.com/multipliedtwice/unreal-engine-skills/releases) [![UE](https://img.shields.io/badge/Unreal%20Engine-5.9-313131?logo=unrealengine)](https://dev.epicgames.com/documentation/en-us/unreal-engine) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Your agent's Unreal knowledge is stale. Most of the material models learned from predates 5.7–5.9, so they confidently give retired defaults, deprecated cvars and APIs that no longer behave as described. You find out at compile time, in a hitch on device, or in a cook that fails at 3 a.m.
 
