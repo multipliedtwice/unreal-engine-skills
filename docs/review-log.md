@@ -245,3 +245,45 @@ Verdict received: CHANGES NEEDED, 1 medium. Accepted.
 Verdict received: CONVERGED, with one low nit. Accepted.
 
 - `cooking-packaging-zen`: a chunk does not always produce exactly one `.pak`. With `bUseIoStore` the data goes into `.utoc/.ucas` containers, and `MaxChunkSize` caps the size per chunk. The skill now says a chunk produces one or more containers depending on settings. The Packaging Settings doc page URL returned no content, so the setting descriptions come from the 5.9 [UProjectPackagingSettings API](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Developer/DeveloperToolSettings/UProjectPackagingSettings) page.
+
+## Aha prune (v1.1.0)
+
+Rule (user decision): a line stays only if a frontier model gets it wrong or misses it closed-book. Process and tooling: `docs/MAINTAINING.md`, `tools/aha/`.
+
+- Extracted 1703 content lines (frontmatter, headings and References excluded). 24 pure routing or scope lines were not quizzed; 1679 got one closed-book question each.
+- Claude Opus 5.5 and GPT-6.3 Astra answered all 1679 blind, with the UE skills removed from `~/.agents/skills` and no plugin skills loaded. An Opus grader marked each answer correct, partial or wrong against the key.
+- Grades (Opus/Astra): both correct 755; both partial 319; partial/correct 245; both wrong 128; wrong/correct 87; wrong/partial 58; correct/partial 54; partial/wrong 23; correct/wrong 10.
+- Cut candidates: the 755 lines both models answered fully correctly. Astra reviewed the list (KEEP only for lenient grading or a leaked question, a costly trap models skip in practice, or needed context): KEEP 98, CUT 657, `VERDICT: AGREE`. Lead accepted.
+- Applied: 657 lines cut, 1022 tested lines kept (39% of tested lines cut). Then hand cleanup: orphaned context fixed by merging or restoring a minimal fragment (no new facts), lists renumbered, empty headings and one-line sections merged, References trimmed to URLs that back kept lines, descriptions trimmed to covered topics. No skill fell below 10 content lines, so no merges.
+- Version 1.1.0. README and manifests now state the test and its numbers.
+
+Content lines per skill, before -> after (after includes routing lines and cleanup fragments):
+- `ai-navigation`: 63 -> 27
+- `animation-systems`: 53 -> 41
+- `audio-systems`: 63 -> 25
+- `chaos-cloth-physics`: 40 -> 26
+- `cooking-packaging-zen`: 53 -> 36
+- `editor-automation-mcp-python`: 58 -> 47
+- `gameplay-abilities`: 85 -> 42
+- `gameplay-framework-networking`: 58 -> 44
+- `garment-authoring`: 68 -> 35
+- `landscape-terrain`: 59 -> 38
+- `lumen-lighting`: 85 -> 54
+- `megalights-shadows`: 69 -> 51
+- `memory-asset-streaming`: 84 -> 49
+- `metahuman-characters`: 41 -> 33
+- `nanite-geometry`: 67 -> 47
+- `niagara-vfx`: 38 -> 21
+- `pcg-procedural`: 53 -> 37
+- `performance-profiling`: 46 -> 26
+- `procedural-material-authoring`: 64 -> 16
+- `shader-compilation-pso`: 65 -> 43
+- `shipping-platform-validation`: 65 -> 20
+- `source-control-team-workflow`: 52 -> 32
+- `substrate-materials`: 63 -> 34
+- `tsr-upscaling-post`: 52 -> 40
+- `ue-release-overview`: 50 -> 44
+- `ui-input-accessibility`: 82 -> 40
+- `vegetation-foliage`: 51 -> 34
+- `world-partition-streaming`: 76 -> 63
+- Total: 1703 -> 1045

@@ -8,7 +8,6 @@ description: "Driving Unreal Editor 5.9 from AI agents and scripts - Unreal MCP 
 ## Status
 - Unreal MCP: Experimental. Plugin `ModelContextProtocol`, shown as Unreal MCP. Enabled by default.
 - Unreal Assistant (formerly Epic Developer Assistant) can host external agents (Experimental).
-- Python editor APIs expanded in 5.9 (Experimental). Long operations can be awaited.
 
 ## Unreal MCP setup
 - All Toolsets plugin (loads every default toolset): on by default in 5.9 (since Preview 1 QFE). Upgraded projects: check it is enabled, restart. Toolset Registry auto-enables.
@@ -27,7 +26,6 @@ description: "Driving Unreal Editor 5.9 from AI agents and scripts - Unreal MCP 
 - Default tool-search mode: `tools/list` returns only `list_toolsets`, `describe_toolsets`, `describe_tools`, `call_tool`.
 - Discover: list_toolsets, then describe_toolsets, then describe_tools for schemas, then call_tool.
 - Tool names: `<Toolset>.<Tool>`; C++ toolsets `<Plugin>.<Class>` (e.g. `GASToolsets.AttributeSetToolset`).
-- Calls run one at a time on the game thread. Never send overlapping calls.
 - 5.9 toolsets: source control, World Partition/Data Layers, Game Features, Input, Navigation, MetaSounds, texture graphs, media, Fab, UI (UMG/MVVM/Common UI), Perf.
 - Supports Tools and Resources. No Prompts. Engine ships no resource providers.
 
@@ -56,30 +54,21 @@ description: "Driving Unreal Editor 5.9 from AI agents and scripts - Unreal MCP 
 - Also `unreal.AgentSkill` + `@agent_skill` (Python) or `UAgentSkill` (C++).
 
 ## Unreal Assistant external agents
-- Off by default; select under Editor Preferences. Agent runs locally over Agent Client Protocol (ACP).
 - Claude Code: `npm install -g @agentclientprotocol/claude-agent-acp`; login `claude-agent-acp --cli auth login`.
 - Codex: `npm install -g @agentclientprotocol/codex-acp`; login `codex-acp cli login`.
-- Install/login as the same Windows account that runs the editor, non-elevated. Restart editor after install.
-- macOS: launch editor from Terminal so it finds Node and adapters.
-- One editor per panel. Terminal agents can attach to several editors.
 
 ## Security
 - MCP server: no auth, localhost only, Origin allow-list (localhost, 127.0.0.1, [::1]).
-- Any local process or allowed-origin web page can call editor tools. Each added origin widens exposure.
-- Never expose the port off-machine.
 - Shipping default: no MCP. If required, audit the `AIRuntimeCallable` manifest and test local unauthorized access on the packaged build.
 
 ## Editor Python
 - Embedded Python 3.11.8 (VFX Reference Platform). Other version: `UE_PYTHON_DIR` + source rebuild.
-- Editor only. Not in PIE, Standalone or cooked games. Not a gameplay language.
 - Full editor + script after load: `UnrealEditor-Cmd.exe <uproject> -ExecutePythonScript="<file>"`.
 - Headless commandlet: `-run=pythonscript -script=<file|code>`. Loads no level: call `LevelEditorSubsystem.load_level` first.
 - Never run scripts via `ExecCmd` at startup: runs before editor is ready.
 - `init_unreal.py` on Python paths runs automatically. Project Settings startup scripts run after startup level loads.
 - Extra paths: `UE_PYTHONPATH` env var or `IPythonAdditionalPaths` (absolute, existing paths).
 - BP to Python: Execute Python Script node (supersedes Python BPFL).
-- Enable Editor Scripting Utilities plugin for simpler APIs.
-- Heavy batch jobs (resave, HLOD, nav): use World Partition builder commandlets, not one giant script.
 
 ## References
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor

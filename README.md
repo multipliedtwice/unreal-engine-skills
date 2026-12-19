@@ -4,7 +4,7 @@
 
 Agent skills for AAA game development in Unreal Engine 5.9. They follow the Agent Skills format and work in Claude Code, Codex, Gemini CLI and other agents that read `SKILL.md` folders.
 
-Each skill holds only current, non-obvious knowledge: defaults and traps, version changes, cvars, budgets, decision rules and failure modes. Every version-specific claim links to a source. Basics a capable model already knows are left out. Start with `ue-release-overview`: it maps 5.9 feature maturity, toolchains, upgrade breakers and which skill to load next.
+Each skill holds only what frontier models get wrong. Every skill line was turned into a closed-book question and answered blind by Claude Opus 5.5 and GPT-6.3 Astra, with the skills hidden. Lines that both models answered fully correctly were cut as trivia; an external Astra review kept back 98 of them as traps or unreliable facts. Result: 1022 lines kept of 1679 tested, 657 cut (39%). What remains is version-specific defaults, cvars, budgets, traps and failure modes, each backed by a source. Start with `ue-release-overview`: it maps 5.9 feature maturity, toolchains, upgrade breakers and which skill to load next.
 
 ## Skills
 
@@ -29,11 +29,11 @@ Each skill holds only current, non-obvious knowledge: defaults and traps, versio
 - `cooking-packaging-zen`: Zen DDC and cooked output, incremental and multi-process cooks.
 - `source-control-team-workflow`: Perforce, OFPA submits, Virtual Assets, UGS, Horde, UBA, Lore.
 - `memory-asset-streaming`: texture and VT pools, hard/soft refs, async loading, Asset Manager, GC, LLM, OOM triage.
-- `procedural-material-authoring`: triplanar/world-aligned projection, Material Layers, MPCs, samplers, noise cost, quality switches.
+- `procedural-material-authoring`: triplanar/local-aligned projection, Material Layers, permutations, noise cost, Custom node.
 - `gameplay-abilities`: GAS ownership and init, replication modes, attributes, effects, ability instancing, prediction, cues.
-- `ai-navigation`: navmesh generation, WP navmesh builder, invokers, avoidance, StateTree vs BT, EQS, Smart Objects.
-- `ui-input-accessibility`: UMG performance, invalidation, Common UI, MVVM, Enhanced Input remapping, accessibility, localization.
-- `audio-systems`: MetaSounds, concurrency, voice budgets, stream caching, platform audio settings, submixes.
+- `ai-navigation`: WP navmesh builder, invokers, avoidance, StateTree vs BT, Smart Objects, perception.
+- `ui-input-accessibility`: UMG performance, Common UI, MVVM, Enhanced Input remapping, accessibility, localization.
+- `audio-systems`: MetaSounds, concurrency, voice budgets, stream caching, platform audio settings, WASAPI backend.
 - `shipping-platform-validation`: Shipping config, data validation, Gauntlet, crash reporting, GPU crash debugging, Turnkey, public cert info.
 - `garment-authoring`: CLO/Marvelous prep, sim vs render mesh, skin weight transfer, tethers, backstops, layered garments.
 
@@ -72,7 +72,7 @@ gemini extensions install https://github.com/multipliedtwice/unreal-engine-skill
 
 ## Sources and review
 
-Claude Opus researched and wrote the skills from Epic's 5.9 documentation, release notes, Epic Developer Community articles, forums and vendor guides. Five source review rounds checked each claim against a different source tier, and external GPT review rounds (Astra) audited accuracy, routing and gaps. Every source is listed in `REFERENCES.md`; the review history is in `docs/review-log.md`.
+Claude Opus researched and wrote the skills from Epic's 5.9 documentation, release notes, Epic Developer Community articles, forums and vendor guides. Five source review rounds checked each claim against a different source tier, and external GPT review rounds (Astra) audited accuracy until convergence. Then the aha test pruned everything both models already knew. Every source is listed in `REFERENCES.md`; the review history is in `docs/review-log.md`. To update the set for a new engine version, follow `docs/MAINTAINING.md`; the test tooling is in `tools/aha/`.
 
 Not affiliated with Epic Games. Unreal Engine is a trademark of Epic Games, Inc.
 

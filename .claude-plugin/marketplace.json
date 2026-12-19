@@ -1,6 +1,6 @@
 {
   "name": "aaa-gamedev-skills",
-  "description": "Unreal Engine 5.9 agent skills for AAA game development.",
+  "description": "Unreal Engine 5.9 agent skills: only what frontier models get wrong, verified by a blind test.",
   "owner": {
     "name": "multipliedtwice",
     "url": "https://github.com/multipliedtwice"
@@ -9,7 +9,7 @@
     {
       "name": "aaa-gamedev-skills",
       "source": "./",
-      "description": "Agent skills for AAA game development in Unreal Engine 5.9: rendering, world building, characters, gameplay, audio, UI, memory, profiling, cooking and shipping."
+      "description": "Unreal Engine 5.9 skills for AAA game development, holding only what Claude Opus 5.5 or GPT-6.3 Astra got wrong or incomplete in a blind closed-book test. Trivia removed: 1022 lines kept of 1679 tested, 39% cut."
     }
   ]
 }

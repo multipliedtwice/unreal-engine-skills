@@ -11,11 +11,9 @@ All sources cited by the skills, grouped by skill. Official Epic documentation f
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-state-tree-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-in-unreal-engine---overview
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-objects-in-unreal-engine---overview
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/environment-query-system-overview-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-debugging-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-how-to-modify-the-navigation-mesh-in-unreal-engine
 
 ## animation-systems
 
@@ -37,8 +35,6 @@ All sources cited by the skills, grouped by skill. Official Epic documentation f
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-attenuation-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/an-overview-of-audio-stream-caching-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/platform-audio-settings-in-unreal-engine
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-submixes-in-unreal-engine
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-modulation-overview-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-gameplay-volumes-overview
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-insights-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes
@@ -148,7 +144,6 @@ All sources cited by the skills, grouped by skill. Official Epic documentation f
 - https://dev.epicgames.com/community/learning/knowledge-base/nK7J/unreal-engine-introduction-to-mesh-terrain
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-material-expressions-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-and-exporting-landscape-heightmaps-in-unreal-engine
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-materials-in-unreal-engine
 
 ## lumen-lighting
 
@@ -251,13 +246,11 @@ All sources cited by the skills, grouped by skill. Official Epic documentation f
 ## performance-profiling
 
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/timing-insights-in-unreal-engine
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/measuring-performance-in-niagara
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/trace-in-unreal-engine-5
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/memory-insights-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/scalability-reference-for-unreal-engine
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-performance-guide-for-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-6-release-notes?application_version=5.6
@@ -271,13 +264,7 @@ All sources cited by the skills, grouped by skill. Official Epic documentation f
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/using-material-layers-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-materials-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-material-analyzer-tool
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/using-material-parameter-collections-in-unreal-engine
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/SamplerSourceMode
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/textures-in-unreal-engine
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-asset-editor-in-unreal-engine
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/custom-material-expressions-in-unreal-engine
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-material-expressions-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-layered-materials-in-unreal-engine
 
@@ -321,7 +308,6 @@ All sources cited by the skills, grouped by skill. Official Epic documentation f
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/horde-frequently-asked-questions-for-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/using-precompiled-binaries-in-unreal-game-sync-for-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-6-release-notes?application_version=5.6
 - https://lore.org
 - https://dev.epicgames.com/community/learning/tutorials/ywPj/unreal-engine-epic-for-indies-setting-up-horde-distribution-for-ci-cd-and-more
 - https://forums.unrealengine.com/t/understanding-the-uba-cache-service/2690257
@@ -330,16 +316,13 @@ All sources cited by the skills, grouped by skill. Official Epic documentation f
 ## substrate-materials
 
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-substrate-materials-in-unreal-engine
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-materials-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-material-properties
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/working-with-naniteenabled-content
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes
 - https://dev.epicgames.com/community/learning/courses/Emv/unreal-engine-a-deep-dive-on-substrate-materials
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Editor/MaterialEditor/UMaterialEditingLibrary/SetMaterialInsta-_6
 
 ## tsr-upscaling-post
 
@@ -371,7 +354,6 @@ All sources cited by the skills, grouped by skill. Official Epic documentation f
 ## ui-input-accessibility
 
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/optimization-guidelines-for-umg-in-unreal-engine
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/invalidation-in-slate-and-umg-for-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-advanced-multiplatform-user-interfaces-with-common-ui-for-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-viewmodel-for-unreal-engine
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine

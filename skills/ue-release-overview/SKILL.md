@@ -30,7 +30,6 @@ description: "Entry point for Unreal Engine 5.9 work - release status, feature m
 ## Upgrade breakers 5.8 to 5.9
 - FileSystem DDC deprecated (warning). Migrate to Zen or Unreal Cloud DDC. `DDC.MountPak` removed; use `ReadPak` cache-graph nodes.
 - Legacy RT AO, translucency, sky light need opt-in: `r.RayTracing.AmbientOcclusion.Supported`, `r.RayTracing.Translucency.Supported`, `r.RayTracing.Skylight.Supported`. Legacy RT shadows deprecated; `r.RayTracing.Shadows.Supported` off skips their shaders.
-- Legacy RT shadows deprecated in favour of MegaLights; likely removed in UE6.
 - Tone curve becomes a project setting. Volumes/cameras default to Project Default; existing content keeps Filmic.
 - Mover: new callback signatures; old 5.8 overrides compile but are not called.
 - MCP: SSE stream for `tools/call` when client sends progress token and accepts `text/event-stream`.
@@ -43,22 +42,17 @@ description: "Entry point for Unreal Engine 5.9 work - release status, feature m
 ## Earlier breakers to remember (5.7/5.8)
 - 5.8: Zen cooked output store default for new projects. `AllowRemoteNetworkService` renamed `RemoteNetworkService`.
 - 5.8: SSGI deprecated (Lumen GI supersedes).
-- 5.8: PVE 5.7 assets incompatible.
 - 5.8: `FastGeoStreaming.ini` renamed `DefaultFastGeoStreaming.ini`.
 
 ## New platform targets
 - Web (Experimental): WebAssembly + WebGPU; mobile deferred (desktop) and mobile forward tiers. No Nanite, VSM or HWRT.
 - Web needs emsdk 6.0.10 (`WASM_EMSDK_ROOT`) and a Wasm-enabled engine. wasm64 with MEMORY64=2: heap capped at 4 GB. Launcher needs Python 3.
-- Notes conflict: highlights say code projects only; platform notes cover content-only too. Test before planning.
 - OpenXR spatial anchors (Beta).
 
 ## EULA changes (effective Dec 10, 2026)
 - Engine source (modified or not) may be shared publicly. Include the EULA; label forks as independently maintained.
-- Shared source changes: Epic gets a license to them.
-- Engine code stays under the EULA. Never distribute it under terms that impose other licenses or extra restrictions.
 - No seat license under $10M group gross revenue (last 12 months; counts advances and funds raised). Royalties unchanged: 5% after first $1M (3.5% for eligible Launch Everywhere with Epic).
 - Summary only: check the current EULA with legal before distributing source or binaries.
-- Seats count people. AI agents working for a seated user need no seat.
 
 ## Known issues 5.9.0 (Epic release thread)
 - Web on iOS 26.0.1: packaged games draw no UI (WebKit WebGPU vertex format). Set `ue-min-apple-version` meta in index.html to 26.3. Fix in 5.9.1.
