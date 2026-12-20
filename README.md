@@ -86,7 +86,7 @@ gemini extensions install https://github.com/multipliedtwice/unreal-engine-skill
 
 ## Sources
 
-All sources are in `REFERENCES.md` and in each skill's `## References`. How the set is tested and updated for a new engine version: `docs/MAINTAINING.md`.
+All sources are in `REFERENCES.md` and in each skill's `## References`. How the set is tested and updated for a new engine version: [`MAINTAINING.md`](https://github.com/multipliedtwice/unreal-engine-skills-dev/blob/main/docs/MAINTAINING.md).
 
 Not affiliated with Epic Games. Unreal Engine is a trademark of Epic Games, Inc.
 
