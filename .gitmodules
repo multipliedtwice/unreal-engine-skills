@@ -1,4 +1,0 @@
-[submodule "dev"]
-	path = dev
-	url = https://github.com/multipliedtwice/unreal-engine-skills-dev.git
-	branch = main
