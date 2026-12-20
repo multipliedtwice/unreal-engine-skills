@@ -20,7 +20,7 @@ description: "UI, input, accessibility and localization in UE 5.9 - UMG performa
 - 5.9: optional dedicated gamepad input thread, off by default.
 - Override `GetDesiredInputConfig()` on activatable widgets. Do not mix with `SetIgnoreMoveInput` / mouse-capture calls: they override each other.
 - Touch rerouting: public `UCommonGameViewportClient::GetRerouteTouchRegistration()`. `GetRerouteTouchDelegate()` is protected (subclasses only). `OnRerouteTouchInput()` is deprecated.
-- `UUserWidget::bAutomaticallyRegisterInputOnConstruction` registers the widget's input component on construction.
+- `UUserWidget::bAutomaticallyRegisterInputOnConstruction` registers the widget input component on construction.
 
 ## UMG Viewmodel (MVVM)
 - FieldNotify getter functions convert formats without extra variables.
@@ -36,7 +36,7 @@ description: "UI, input, accessibility and localization in UE 5.9 - UMG performa
 - Use mutually exclusive contexts to avoid collisions (vehicle vs on-foot).
 - Per-platform Mapping Context Redirect swaps contexts per platform.
 - C++ custom triggers override `UpdateState_Implementation`, returning None, Ongoing or Triggered.
-- Set the mapping's Player Mappable Key Settings and check Register with settings.
+- On each mapping, fill in Player Mappable Key Settings. Choose Register with settings.
 - `Save Settings` writes the SaveGame slot `EnhancedInputUserSettings`.
 - `InputMappingContext.mappings` is deprecated: use `default_key_mappings` (`InputMappingContextMappingData`).
 - Combo trigger (`UInputTriggerCombo`) deprecated in 5.8: unreliable, can corrupt mapping contexts in the editor.
@@ -67,7 +67,7 @@ description: "UI, input, accessibility and localization in UE 5.9 - UMG performa
 - Localizations to Package selects which cultures get staged.
 - Internationalization Support picks the staged ICU data set. It must overlap the staged cultures.
 - Asset gathers load assets with serialized text that passes `FText::ShouldGatherForLocalization`.
-- CI: run the commandlet with the dashboard's gather INI: `-run=GatherText -config=Config/Localization/Game_Gather.ini`.
+- CI: run the `GatherText` commandlet on the gather INI that the Localization Dashboard wrote, e.g. `Config/Localization/Game_Gather.ini`.
 - Run `ReportStaleGatherCache` to verify the gather cache. Stale caches cause localization bugs.
 
 ## Checklist
