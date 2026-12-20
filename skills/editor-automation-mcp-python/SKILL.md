@@ -53,11 +53,10 @@ Writing toolsets or engine agent skills: mcp-toolset-authoring.
 - Chain tools inside a script: `await call_tool(name, **arguments)`. Reading a missing field raises `KeyError` listing real fields.
 
 ## Unreal Assistant external agents
-- Claude Code: `npm install -g @agentclientprotocol/claude-agent-acp`; login `claude-agent-acp --cli auth login`.
-- Codex: `npm install -g @agentclientprotocol/codex-acp`; login `codex-acp cli login`.
+- Claude Code and Codex each connect through a separate ACP adapter with its own login. The user sets it up from Epic's external agents page (References). Do not install or log in for them.
 
 ## Epic's Claude Code plugin
-- `/plugin install unreal-engine-skills-for-claude-code@claude-plugins-official`. Team: commit it under `enabledPlugins` in project `.claude/settings.json`.
+- Separate and optional. This skill does not need it. The points below apply only if the user already has it.
 - Skills `unreal-mcp`, `create-toolset`, `unreal-skill`. Ships no `.mcp.json`: run `GenerateClientConfig ClaudeCode`.
 - Its only hook is a bash SessionStart script. Windows needs Git Bash or WSL; else the hook silently does not run (MCP tools still work).
 
