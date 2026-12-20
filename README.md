@@ -15,6 +15,12 @@ Works in Claude Code, Codex, Gemini CLI and any agent that reads `SKILL.md` fold
 
 Start with `ue-release-overview`: it maps 5.9 feature maturity, toolchains, upgrade breakers and which skill to load next.
 
+## Example prompts
+
+- "Which UE 5.9 features are production-ready, and which should I not ship on?" loads `ue-release-overview`.
+- "My packaged UE 5.9 build stutters the first time effects appear. Find the PSO misses and fix them." loads `shader-compilation-pso`.
+- "Switch this level from ray-traced shadows to MegaLights and list what it does not support." loads `megalights-shadows`.
+
 ## Skills
 
 - [`ue-release-overview`](skills/ue-release-overview/SKILL.md): 5.9 status, maturity map, SDKs, upgrade breakers, C++ API renames, routing.
@@ -87,6 +93,10 @@ gemini extensions install https://github.com/multipliedtwice/unreal-engine-skill
 ## Sources
 
 All sources are in `REFERENCES.md` and in each skill's `## References`. How the set is tested and updated for a new engine version: [`MAINTAINING.md`](https://github.com/multipliedtwice/unreal-engine-skills-dev/blob/main/docs/MAINTAINING.md).
+
+## Privacy and support
+
+The skills are text files. They collect no data, send nothing anywhere and contain no scripts. Your agent's own privacy policy covers what it does with your project. Report mistakes or security problems in [GitHub Issues](https://github.com/multipliedtwice/unreal-engine-skills/issues).
 
 Not affiliated with Epic Games. Unreal Engine is a trademark of Epic Games, Inc.
 
